@@ -13,7 +13,7 @@ What needs internet:
 
 - Searching for **new Quick Ride routes** (public map services).
 - Downloading real terrain and scenery for a route the first time.
-- Account changes, and uploads to Strava or Intervals.icu.
+- Uploads to Strava or Intervals.icu.
 
 Prepared scenery and terrain, and saved routes, work offline.
 
@@ -23,7 +23,7 @@ Open the production app online once and wait for its offline shell to cache befo
 
 ## Offline maps (desktop app)
 
-**Settings, Data and accounts, Offline maps** lets you download a region once so Quick Ride and real-world scenery work without the map services. Maps stay on your computer, and preparing a map needs more disk space than the download itself. Buttons: **Download routing and scenery**, **Update scenery map**, **Remove offline maps**. The panel only appears where the feature is supported.
+**Settings, Data, Offline maps** lets you download a region once so Quick Ride and real-world scenery work without the map services. Maps stay on your computer, and preparing a map needs more disk space than the download itself. Buttons: **Download routing and scenery**, **Update scenery map**, **Remove offline maps**. The panel only appears where the feature is supported.
 
 Large regions are slow and big. Measured on one very large regional extract, indexing took minutes and the finished map took hundreds of megabytes. A whole-country download of the largest region was **never indexed end to end**, so its disk and time figures are estimates. Very dense areas can exceed query limits and report "too much detail" even offline.
 

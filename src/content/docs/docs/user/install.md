@@ -48,7 +48,7 @@ NARUZU does not update itself. To update:
 4. Install the newer Setup over the old one, or extract the new ZIP into its own folder.
 5. Reopen and check that your profile and saved rides are there.
 
-**Settings, Data and accounts, About this copy** shows the version, build date and browser-engine version without using the network. When the build is more than 90 days old it says so, because the browser engine inside only gets security fixes through a newer NARUZU. It never blocks riding. There is also an optional once-a-day check for a newer version; it is off until you turn it on.
+**Settings, Data, About this copy** shows the version, build date and browser-engine version without using the network. When the build is more than 90 days old it says so, because the browser engine inside only gets security fixes through a newer NARUZU. It never blocks riding. There is also an optional once-a-day check for a newer version; it is off until you turn it on.
 
 ## Linux
 
@@ -56,7 +56,7 @@ Linux support is new. Packages are an AppImage, a deb and a tar.gz. The packagin
 
 - Data is stored in `~/.config/NARUZU`.
 - Bluetooth uses BlueZ, so `bluetoothd` must be running and your user must be allowed to use it. This is the part most likely to need attention.
-- Signing in with linked accounts needs a system keyring (GNOME Keyring or KDE Wallet). Without one, the app refuses to store those tokens rather than store them unprotected.
+- Linking Strava or Intervals.icu needs a system keyring (GNOME Keyring or KDE Wallet). Without one, the app refuses to store those tokens rather than store them unprotected.
 - If the app exits at start with a sandbox error, your system may restrict user namespaces. See the project's Linux notes before changing any sandbox setting.
 
 ## Web app (browser)

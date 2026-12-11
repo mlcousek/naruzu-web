@@ -49,11 +49,7 @@ The file must be at most 10 MB and a valid GPX or FIT with one continuous sectio
 
 ## Saving problems
 
-"Your ride could not be saved: export it now." Export the FIT or journal at once; the ride stays open and paused until saving works again. Free disk space in Settings, Data and accounts, Storage used.
-
-## Sign-in
-
-"The account server cannot be reached." Riding still works offline. Too many failed sign-ins lock you out for a few minutes.
+"Your ride could not be saved: export it now." Export the FIT or journal at once; the ride stays open and paused until saving works again. Free disk space in Settings, Data, Storage used.
 
 ## Windows blocks the installer
 

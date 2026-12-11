@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-The **Garage** ("Make it yours") lets you customise how your rider and bike look. A live 3D preview sits on the left: drag it, or use the arrow keys, to turn it.
+The **Garage** ("Make it yours") lets you customise how your rider and bike look. A live 3D preview sits on the left: drag it, use the turntable dial or use the arrow keys to turn it. It stands on a studio backdrop with rim lighting.
 
 ![The Garage with a live 3D preview of the rider on a bike and the Wheels category open.](./img/garage.webp)
 

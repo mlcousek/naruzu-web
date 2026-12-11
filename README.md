@@ -16,7 +16,7 @@ pnpm check      # astro check + build + link check
 
 ## Base path
 
-Built for `https://mlcousek.github.io/naruzu-web/` (base `/naruzu-web/`). Override at build time with `SITE_BASE` and `SITE_URL`. GitHub Pages is not enabled and no deploy workflow is included yet. Never hard-code the base path: use `url()` from `src/lib/url.ts`.
+Built for `https://mlcousek.github.io/naruzu-web/` (base `/naruzu-web/`). Override at build time with `SITE_BASE` and `SITE_URL`. `.github/workflows/pages.yml` checks every pull request and deploys `main` to GitHub Pages (Settings, Pages, Source: GitHub Actions). Never hard-code the base path: use `url()` from `src/lib/url.ts`.
 
 ## Licence
 

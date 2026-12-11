@@ -53,7 +53,7 @@ Implausible readings (a sensor glitch rather than effort) are flagged for review
 
 ## Export a FIT file
 
-**Export FIT** saves a FIT file that other platforms can import. It is the dependable hand-off: it works offline and needs no account.
+**Export FIT** saves a FIT file that other platforms can import. It is the dependable hand-off: it works offline.
 
 - To put it in Garmin Connect, use that site's **Import Data** and choose the file. NARUZU identifies its own source in the file; it does not pretend to be another brand's device, so brand-specific badges cannot be promised.
 - The **sharing pack** is a ZIP with a FIT file, ride photos and an activity description. Strava uploads include the description automatically; add photos in Strava or Garmin Connect after importing.
@@ -66,6 +66,6 @@ Uploads are optional and start only when you press Send. Linking Strava needs th
 
 ## Ride history
 
-**Ride, History** lists saved rides. Open one to see its summary, **Ride again**, or **Recover ride** if it was unfinished. Under Settings, Data and accounts you can delete rides older than a year to free space.
+**Ride, History** lists saved rides. Open one to see its summary, **Ride again**, or **Recover ride** if it was unfinished. Under Settings, Data you can delete rides older than a year to free space.
 
 _Last verified against version 0.1.0-beta.1._

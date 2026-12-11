@@ -23,7 +23,7 @@ This guide covers the **public beta**. It tells you how to install the app, pair
 
 ## What is not in the public beta
 
-- Career mode is switched off. Race stage routes are included, under generic names such as "France Grand Tour"; no real race or organiser name is used.
+- Race stage routes are included under generic names such as "France Grand Tour"; no real race or organiser name is used.
 - The coin Shop and the Companions (other riders and ghosts you can ride with) are **not in the public beta** and are not described in this guide.
 - Real team, rider and sponsor names are not included.
 - The app does not update itself. See [Install](/naruzu-web/docs/user/install/).
@@ -45,7 +45,7 @@ Minimum CPU, memory and disk figures have **not been measured and published** ye
 ## Where to start
 
 1. [Install NARUZU](/naruzu-web/docs/user/install/).
-2. [First run and your account](/naruzu-web/docs/user/first-run-and-account/).
+2. [First run](/naruzu-web/docs/user/first-run-and-account/).
 3. [Pair your trainer and sensors](/naruzu-web/docs/user/pairing-devices/), or use the virtual trainer.
 4. [Set up and launch your first ride](/naruzu-web/docs/user/setup-and-launch/).
 

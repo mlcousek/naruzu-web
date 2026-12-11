@@ -1,0 +1,361 @@
+---
+/**
+ * Download the beta: the Windows installer and portable ZIP from the GitHub
+ * release, their sizes and SHA-256 sums (src/config/release.json, written by
+ * tools/website-release.mjs), what to expect from an unsigned build and what
+ * is not available yet. While `RELEASE.published` is false no download link
+ * is rendered, so the page never points at a file that does not exist.
+ */
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import Reveal from "../components/Reveal.astro";
+import { url } from "../lib/url";
+import {
+  RELEASE,
+  assetUrl,
+  formatSize,
+  installer,
+  portable,
+  releaseUrl,
+  sumsUrl,
+  type ReleaseFile,
+} from "../config/release";
+
+const published = RELEASE.published;
+
+const downloads: {
+  file: ReleaseFile | undefined;
+  title: string;
+  badge?: string;
+  text: string;
+  cta: string;
+}[] = [
+  {
+    file: installer,
+    title: "Installer",
+    badge: "Recommended",
+    text: "A normal Windows Setup. It installs for your user only, needs no administrator rights, adds a Start menu entry and a desktop shortcut, and can be removed from Settings, Apps. Your rides stay when you uninstall.",
+    cta: "Download the installer",
+  },
+  {
+    file: portable,
+    title: "Portable ZIP",
+    text: "No installation: extract the ZIP into a new, empty folder and run NARUZU.exe. Good for a USB stick or a quick try; nothing is added to Windows.",
+    cta: "Download the ZIP",
+  },
+];
+
+const steps = [
+  {
+    title: "Run it, then allow it once",
+    text: "The beta is not code-signed, so Windows SmartScreen will probably say “Windows protected your PC”. This is expected for an unsigned build. Choose More info, then Run anyway.",
+  },
+  {
+    title: "Check the file",
+    text: "In PowerShell, run the command below and compare the result with the SHA-256 shown on this page or in SHA256SUMS.txt. If the values differ, do not run the file.",
+  },
+  {
+    title: "Ride",
+    text: "Press RIDE, set your weight and FTP, pick a road and pair a trainer or use the virtual one. Everything stays on your computer.",
+  },
+];
+
+const later = [
+  {
+    title: "Linux",
+    text: "AppImage, deb and tar.gz packages are built, but the app has not been run on a real Linux desktop yet, so they are not offered here.",
+  },
+  {
+    title: "Browser version",
+    text: "The web app runs in desktop Chrome or Edge in development. There is no hosted copy yet.",
+  },
+  {
+    title: "iPhone",
+    text: "Not supported yet and not verified.",
+  },
+];
+
+const checkCommand = installer
+  ? `Get-FileHash .\\${installer.file} -Algorithm SHA256`
+  : "Get-FileHash .\\<downloaded file> -Algorithm SHA256";
+---
+
+<Base
+  title="Download the beta"
+  description={`Download the NARUZU ${RELEASE.version} beta for Windows: a free installer or portable ZIP for the indoor cycling app, with SHA-256 checksums.`}
+>
+  <Hero
+    eyebrow={`Download · Beta ${RELEASE.version}`}
+    title="Get the NARUZU beta"
+    lead="Free for Windows 10 and 11. Pair your smart trainer or use the virtual one, and ride real roads from home."
+    image="lake-road"
+    size="compact"
+  >
+    {published ? (
+      <Button href="#files">Choose a download</Button>
+    ) : (
+      <Button href="/docs/user/install/">How installing works</Button>
+    )}
+    <Button href="/docs/user/changelog/" variant="secondary">
+      What is new
+    </Button>
+  </Hero>
+
+  <Section
+    id="files"
+    eyebrow="Windows"
+    title="Pick how to install"
+    intro={`Version ${RELEASE.version}, built ${RELEASE.buildDate}. 64-bit Windows 10 or 11.`}
+    width="wide"
+  >
+    {!published && (
+      <p class="dl-notice" role="status">
+        <strong>The first public download is not open yet.</strong> This page
+        will show the files, sizes and checksums as soon as it is.
+      </p>
+    )}
+    <ul class="dl-grid" role="list">
+      {downloads.map(
+        (item, i) =>
+          item.file && (
+            <Reveal as="li" delay={i * 90} class="dl-card">
+              <div class="dl-card__head">
+                <h3>{item.title}</h3>
+                {item.badge && <span class="dl-badge">{item.badge}</span>}
+              </div>
+              <p>{item.text}</p>
+              <dl class="dl-meta">
+                <div>
+                  <dt>File</dt>
+                  <dd>
+                    <code>{item.file.file}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Size</dt>
+                  <dd>{formatSize(item.file.bytes)}</dd>
+                </div>
+                <div>
+                  <dt>SHA-256</dt>
+                  <dd>
+                    <code class="dl-hash">{item.file.sha256}</code>
+                  </dd>
+                </div>
+              </dl>
+              {published && (
+                <div class="dl-card__actions">
+                  <Button
+                    href={assetUrl(item.file.file)}
+                    variant={i === 0 ? "primary" : "secondary"}
+                  >
+                    {item.cta}
+                  </Button>
+                </div>
+              )}
+            </Reveal>
+          ),
+      )}
+    </ul>
+    {published && (
+      <p class="dl-links">
+        <a href={sumsUrl}>SHA256SUMS.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href={releaseUrl}>Release notes on GitHub</a>
+      </p>
+    )}
+  </Section>
+
+  <Section
+    eyebrow="Before you run it"
+    title="Three things to know"
+    intro="This is an early beta, shared openly. It is free, unsigned and still being checked on real hardware."
+    width="wide"
+    tone="raised"
+  >
+    <ol class="dl-steps" role="list">
+      {steps.map((step, i) => (
+        <Reveal as="li" delay={i * 90} class="dl-step">
+          <span class="dl-step__n" aria-hidden="true">
+            {i + 1}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+          {i === 1 && <pre class="dl-code"><code>{checkCommand}</code></pre>}
+        </Reveal>
+      ))}
+    </ol>
+    <p class="dl-fine">
+      A matching checksum shows the file is the one listed and arrived intact.
+      It does not prove who built it, because the build is unsigned. Installing
+      means you accept the licence agreement shown in the installer. NARUZU does
+      not update itself: to update, install the newer version over the old one.
+      Your data lives in <code>%APPDATA%\NARUZU</code> and is kept.
+    </p>
+  </Section>
+
+  <Section
+    eyebrow="Not yet"
+    title="Other ways to ride"
+    intro="These are not offered for download because they have not been verified."
+    width="wide"
+  >
+    <ul class="dl-later" role="list">
+      {later.map((item, i) => (
+        <Reveal as="li" delay={i * 90} class="dl-later__item">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </Reveal>
+      ))}
+    </ul>
+    <p class="dl-fine">
+      Need help? Read <a href={url("/docs/user/install/")}>Install</a>,{" "}
+      <a href={url("/docs/user/troubleshooting/")}>Troubleshooting</a> and{" "}
+      <a href={url("/docs/user/performance-and-known-issues/")}>
+        Performance and known issues
+      </a>
+      .
+    </p>
+  </Section>
+</Base>
+
+<style is:global>
+  .dl-notice {
+    margin: 0 0 var(--nz-space-6);
+    padding: var(--nz-space-4) var(--nz-space-5);
+    border: 1px solid var(--nz-accent);
+    border-radius: var(--nz-radius-lg);
+    background: var(--nz-glass);
+    color: var(--nz-text);
+  }
+  .dl-grid,
+  .dl-steps,
+  .dl-later {
+    display: grid;
+    gap: var(--nz-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dl-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  }
+  .dl-steps,
+  .dl-later {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .dl-card,
+  .dl-step,
+  .dl-later__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nz-space-3);
+    padding: var(--nz-space-6);
+    border: 1px solid var(--nz-line-soft);
+    border-radius: var(--nz-radius-lg);
+    background: var(--nz-glass);
+    backdrop-filter: blur(12px);
+  }
+  .dl-card h3,
+  .dl-step h3,
+  .dl-later__item h3 {
+    margin: 0;
+    font-family: var(--nz-font-display);
+    font-size: var(--nz-fs-h3);
+    font-weight: 600;
+    line-height: var(--nz-lh-snug);
+  }
+  .dl-card p,
+  .dl-step p,
+  .dl-later__item p {
+    margin: 0;
+    color: var(--nz-muted);
+  }
+  .dl-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nz-space-3);
+  }
+  .dl-badge {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--nz-accent);
+    border-radius: 999px;
+    font-size: var(--nz-fs-min);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nz-accent);
+  }
+  .dl-meta {
+    display: grid;
+    gap: var(--nz-space-2);
+    margin: var(--nz-space-2) 0 0;
+    font-size: var(--nz-fs-sm);
+  }
+  .dl-meta div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--nz-space-3);
+  }
+  .dl-meta dt {
+    color: var(--nz-muted);
+  }
+  .dl-meta dd {
+    margin: 0;
+    min-width: 0;
+  }
+  .dl-meta code,
+  .dl-code {
+    font-family: var(--nz-font-data);
+  }
+  .dl-meta code {
+    overflow-wrap: anywhere;
+    color: var(--nz-text);
+  }
+  .dl-hash {
+    font-size: var(--nz-fs-min);
+    user-select: all;
+  }
+  .dl-card__actions {
+    margin-top: auto;
+    padding-top: var(--nz-space-3);
+  }
+  .dl-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nz-space-3);
+    margin: var(--nz-space-5) 0 0;
+    color: var(--nz-muted);
+  }
+  .dl-step__n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--nz-accent);
+    color: var(--nz-on-accent);
+    font-weight: 700;
+  }
+  .dl-code {
+    margin: 0;
+    padding: var(--nz-space-3) var(--nz-space-4);
+    overflow-x: auto;
+    border: 1px solid var(--nz-line);
+    border-radius: var(--nz-radius-md, 0.5rem);
+    background: var(--nz-bg);
+    font-size: var(--nz-fs-sm);
+    color: var(--nz-text);
+  }
+  .dl-fine {
+    max-width: 52rem;
+    margin: var(--nz-space-6) 0 0;
+    font-size: var(--nz-fs-sm);
+    color: var(--nz-muted);
+  }
+  .dl-fine a,
+  .dl-links a {
+    color: var(--nz-accent);
+  }
+</style>
