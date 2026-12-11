@@ -21,14 +21,15 @@ const {
   ...rest
 } = Astro.props;
 const classes = ["nz-button", `nz-button--${variant}`, className];
+const sheen = variant === "primary" ? "" : undefined;
 ---
 
 {href ? (
-  <a href={url(href)} class:list={classes} {...rest}>
+  <a href={url(href)} class:list={classes} data-sheen={sheen} {...rest}>
     <slot />
   </a>
 ) : (
-  <button type={type} class:list={classes} {...rest}>
+  <button type={type} class:list={classes} data-sheen={sheen} {...rest}>
     <slot />
   </button>
 )}
@@ -52,6 +53,7 @@ const classes = ["nz-button", `nz-button--${variant}`, className];
       background-color var(--nz-dur-fast) ease,
       border-color var(--nz-dur-fast) ease,
       color var(--nz-dur-fast) ease,
+      box-shadow var(--nz-dur) ease,
       transform var(--nz-dur-fast) var(--nz-ease-out);
   }
   .nz-button:focus-visible {
@@ -88,8 +90,14 @@ const classes = ["nz-button", `nz-button--${variant}`, className];
     text-decoration: underline;
   }
   @media (prefers-reduced-motion: no-preference) {
+    .nz-button:hover {
+      transform: translateY(-1px);
+    }
+    .nz-button--primary:hover {
+      box-shadow: 0 8px 26px -8px color-mix(in srgb, var(--nz-accent) 70%, transparent);
+    }
     .nz-button:active {
-      transform: translateY(1px);
+      transform: translateY(1px) scale(0.985);
     }
   }
 </style>

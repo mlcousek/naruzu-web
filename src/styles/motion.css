@@ -1,0 +1,149 @@
+/*
+ * Site-wide motion polish, shared by the marketing pages and the docs.
+ *
+ * Everything here is progressive enhancement and sits behind
+ * `prefers-reduced-motion: no-preference`: page transitions, the scroll
+ * progress bar and the nav shadow use browser features (view transitions,
+ * scroll-driven animations) that simply do nothing where unsupported, and the
+ * pointer spotlight is set by lib/motion.ts. No third-party code, no layout
+ * shift: only opacity, transform and gradients are animated.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document page transitions: a soft fade and rise between pages while
+     the header stays put. */
+  @view-transition {
+    navigation: auto;
+  }
+  .nz-nav,
+  .nz-doc-header {
+    view-transition-name: nz-header;
+  }
+  ::view-transition-group(nz-header) {
+    animation-duration: 0s;
+  }
+  ::view-transition-old(root) {
+    animation: nz-vt-out 160ms ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: nz-vt-in 420ms var(--nz-ease-out) both;
+  }
+  @keyframes nz-vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes nz-vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Reading progress: a thin amber line that fills as you scroll the page. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      height: 3px;
+      transform-origin: 0 50%;
+      background: linear-gradient(
+        90deg,
+        var(--nz-accent),
+        var(--nz-accent-strong)
+      );
+      box-shadow: 0 0 12px color-mix(in srgb, var(--nz-accent) 60%, transparent);
+      pointer-events: none;
+      /* Longhands on purpose: a minifier would fold these into the
+         `animation` shorthand, which browsers reject with a timeline. */
+      animation-name: nz-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes nz-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* The sticky header gains depth once the page moves. */
+    .nz-nav {
+      /* Longhands on purpose: a minifier would fold these into the
+         `animation` shorthand, which browsers reject with a timeline. */
+      animation-name: nz-nav-depth;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+    @keyframes nz-nav-depth {
+      to {
+        box-shadow: 0 10px 34px -14px #00000099;
+        background: color-mix(in srgb, var(--nz-bg) 94%, transparent);
+      }
+    }
+  }
+}
+
+/*
+ * Pointer spotlight: panels marked [data-spotlight] get a soft amber glow that
+ * follows the cursor (--mx / --my are set in lib/motion.ts for mouse and pen
+ * only). Hidden for touch, keyboard and reduced motion.
+ */
+[data-spotlight] {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--nz-accent) 15%, transparent),
+      transparent 62%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--nz-dur) ease;
+  }
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* A slow amber sheen across primary buttons and anything marked [data-sheen]. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-sheen] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  [data-sheen]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      #ffffff59 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  [data-sheen]:hover::after,
+  [data-sheen]:focus-visible::after {
+    transform: translateX(120%);
+    transition: transform 750ms var(--nz-ease-out);
+  }
+}

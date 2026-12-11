@@ -30,7 +30,10 @@ const {
 const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
 ---
 
-<article class:list={["nz-card", { "nz-card--link": href }, className]}>
+<article
+  class:list={["nz-card", { "nz-card--link": href }, className]}
+  data-spotlight
+>
   {image && (
     <div class="nz-card__art">
       <Scenery

@@ -223,13 +223,51 @@ export function observeReveal(root: ParentNode = document): void {
   }
   const observer = new IntersectionObserver(
     (entries) => {
+      // Items that arrive in the same frame and have no explicit delay
+      // cascade 70 ms apart, so a row of cards ripples in instead of popping.
+      let order = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        show(entry.target);
-        observer.unobserve(entry.target);
+        const el = entry.target as HTMLElement;
+        if (!el.style.getPropertyValue("--nz-reveal-delay"))
+          el.style.setProperty("--nz-reveal-delay", `${Math.min(order++, 6) * 70}ms`);
+        show(el);
+        observer.unobserve(el);
       }
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
   );
   items.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Feeds `--mx` / `--my` (pointer position inside the element, in px) to every
+ * `[data-spotlight]` panel under the cursor, for the glow in styles/motion.css.
+ * One delegated listener, one write per frame, mouse and pen only, and never
+ * under reduced motion.
+ */
+export function observeSpotlight(): void {
+  if (reducedMotion() || !matchMedia("(hover: hover)").matches) return;
+  let frame = 0;
+  let last: PointerEvent | null = null;
+  const apply = () => {
+    frame = 0;
+    const event = last;
+    const panel = (event?.target as Element | null)?.closest<HTMLElement>(
+      "[data-spotlight]",
+    );
+    if (!event || !panel) return;
+    const box = panel.getBoundingClientRect();
+    panel.style.setProperty("--mx", `${event.clientX - box.left}px`);
+    panel.style.setProperty("--my", `${event.clientY - box.top}px`);
+  };
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      last = event;
+      if (!frame) frame = requestAnimationFrame(apply);
+    },
+    { passive: true },
+  );
 }

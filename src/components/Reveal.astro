@@ -11,20 +11,23 @@ interface Props {
   as?: "div" | "li" | "section" | "article" | "span";
   /** Stagger in ms. */
   delay?: number;
-  effect?: "rise" | "fade" | "scale";
+  effect?: "rise" | "fade" | "scale" | "left" | "right";
   class?: string;
+  [key: string]: unknown;
 }
 const {
   as: Tag = "div",
   delay = 0,
   effect = "rise",
   class: className,
+  ...rest
 } = Astro.props;
 ---
 
 <Tag
   class:list={["nz-reveal", className]}
   data-reveal={effect}
+  {...rest}
   style={delay ? `--nz-reveal-delay: ${delay}ms` : undefined}
 >
   <slot />
@@ -36,7 +39,16 @@ const {
       opacity: 0;
     }
     .js [data-reveal="rise"]:not([data-revealed]) {
-      transform: translateY(24px);
+      transform: translateY(28px);
+      filter: blur(5px);
+    }
+    .js [data-reveal="left"]:not([data-revealed]) {
+      transform: translateX(-36px);
+      filter: blur(5px);
+    }
+    .js [data-reveal="right"]:not([data-revealed]) {
+      transform: translateX(36px);
+      filter: blur(5px);
     }
     .js [data-reveal="scale"]:not([data-revealed]) {
       transform: scale(0.96);
@@ -44,7 +56,8 @@ const {
     .js [data-reveal] {
       transition:
         opacity var(--nz-dur-slow) var(--nz-ease-out),
-        transform var(--nz-dur-slow) var(--nz-ease-out);
+        transform var(--nz-dur-slow) var(--nz-ease-out),
+        filter var(--nz-dur-slow) var(--nz-ease-out);
       transition-delay: var(--nz-reveal-delay, 0ms);
     }
   }
