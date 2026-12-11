@@ -9,13 +9,8 @@
  */
 import Scenery from "../Scenery.astro";
 import Button from "../Button.astro";
-import { RELEASE } from "../../config/release";
+import { BROWSER_BETA_URL } from "../../config/site";
 import { hasDeveloperDocs } from "../../config/audience.mjs";
-
-interface Props {
-  version: string;
-}
-const { version } = Astro.props;
 
 // The route the rider follows, in the 1600 x 900 viewBox of the overlay.
 const ROUTE =
@@ -99,9 +94,7 @@ const SUMMIT = { x: 1500, y: 470 };
     <div class="hh__copy">
       <p class="hh__status">
         <span class="hh__status-dot" aria-hidden="true"></span>
-        {RELEASE.published
-          ? `Open beta ${version} · free for Windows`
-          : `Public beta ${version} · shared personally with testers`}
+        Free browser beta
       </p>
       <h1 id="hh-title" class="hh__title">
         Ride real roads <span class="hh__nowrap">from home</span>
@@ -111,19 +104,14 @@ const SUMMIT = { x: 1500, y: 470 };
       </h1>
       <p class="hh__lead">
         Pair your smart trainer, pick a road or a workout, and NARUZU builds the
-        world around you as you pedal. Your rides stay on your own computer.
+        world around you as you pedal. Use your NARUZU account on browser and
+        Windows.
       </p>
       <div class="hh__actions">
-        {RELEASE.published ? (
-          <Button href="/download/">Download the beta</Button>
-        ) : (
-          <Button href="/docs/user/">Get started</Button>
-        )}
-        {RELEASE.published && (
-          <Button href="/docs/user/" variant="secondary">
-            Get started
-          </Button>
-        )}
+        <Button href={BROWSER_BETA_URL}>Open browser beta</Button>
+        <Button href="/download/" variant="secondary">
+          Windows download
+        </Button>
         {hasDeveloperDocs && (
           <Button href="/docs/dev/" variant="secondary">
             For developers
@@ -131,7 +119,7 @@ const SUMMIT = { x: 1500, y: 470 };
         )}
       </div>
       <p class="hh__note">
-        Free during the beta. Windows first; trainer support is in testing.
+        Use desktop Chrome or Edge. You can try a ride with the virtual trainer.
       </p>
     </div>
   </div>

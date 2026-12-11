@@ -1,13 +1,29 @@
 ---
-title: First run
-description: The first screen, the first-run wizard, and setting your weight and FTP.
+title: Sign in and start riding
+description: Create your account, sign in, and prepare your first ride.
 sidebar:
   order: 3
 ---
 
-## The first screen
+## Sign in
 
-The first screen shows the NARUZU artwork, a language switch (English or Čeština) and a single **RIDE** button that opens the app. Your rides and settings stay on your device.
+[Open the browser beta](https://naruzu.pages.dev/) in desktop Chrome or Edge, or launch an account-enabled Windows beta. You need internet to sign in and start a ride. The language switch sits in the upper-left corner.
+
+![The live browser beta sign-in screen with email and Google options.](./img/sign-in.webp)
+
+- **Email.** Enter the email and password for your NARUZU account and choose **Sign in**. Use **Forgot password?** if you need a reset link.
+- **Google.** Choose **Continue with Google**, then **Open Google sign-in** and select the Google account you used to register. Return to NARUZU when the browser confirms sign-in.
+
+## Create an account
+
+Choose **Create an account**. Confirm that you are at least 16 in the section for the method you choose.
+
+![The account creation screen with separate age confirmations for email and Google.](./img/registration.webp)
+
+1. For **email**, fill in the form and choose **Create account with email**. Open the confirmation link in your inbox, then return to NARUZU and sign in.
+2. For **Google**, choose **Create account with Google** and finish the browser prompt. On your next visit use **Continue with Google**.
+
+Use the same NARUZU account on your other devices. With progress sync enabled in the build, finished ride summaries sync automatically. See [Privacy and your data](/naruzu-web/docs/user/privacy-and-data/) for what travels with the account.
 
 ## The first-run wizard
 
@@ -31,5 +47,3 @@ If you closed the app in the middle of a ride, Home offers **Recover unfinished 
 ## Navigation
 
 The left menu has six places: **Home**, **Ride**, **Garage**, **Progress**, **Devices** and **Settings**. Ride has the tabs Routes, Workouts and History. A search button at the top finds screens and routes.
-
-_Last verified against version 0.1.0-beta.1._

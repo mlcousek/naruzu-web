@@ -4,7 +4,7 @@ export const SITE = {
   name: "NARUZU",
   tagline: "Indoor cycling on real roads",
   description:
-    "NARUZU is an indoor cycling app: ride real roads on your smart trainer, follow structured workouts and track every ride, on your own computer and offline.",
+    "NARUZU is an indoor cycling app: ride real roads on your smart trainer, follow structured workouts and export your rides.",
   locale: "en",
   /** Social preview image in public/, 1200 x 630. */
   ogImage: "og.jpg",
@@ -12,7 +12,9 @@ export const SITE = {
     "The NARUZU wordmark over an illustrated mountain road at sunset beside a lake.",
 } as const;
 
-/** The beta the pages describe (root package.json "version"). */
+export const BROWSER_BETA_URL = "https://naruzu.pages.dev/";
+
+/** Version of the Windows beta package. */
 export const BETA_VERSION = "0.1.0-beta.1";
 
 export interface NavItem {

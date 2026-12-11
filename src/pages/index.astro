@@ -16,7 +16,7 @@ import FeatureTour, {
   type TourStop,
 } from "../components/home/FeatureTour.astro";
 import HudDemo from "../components/home/HudDemo.astro";
-import { BETA_VERSION } from "../config/site";
+import { BROWSER_BETA_URL } from "../config/site";
 import { RELEASE } from "../config/release";
 
 const stops: TourStop[] = [
@@ -42,7 +42,7 @@ const stops: TourStop[] = [
     points: [
       "Filters for country, distance and climbing",
       "Gradient-coloured profile before you start",
-      "Saved and prepared routes work offline",
+      "Prepare real terrain and mapped scenery before riding",
     ],
     shot: "routes",
     href: "/docs/user/routes-and-quick-ride/",
@@ -65,14 +65,14 @@ const stops: TourStop[] = [
   {
     id: "hud",
     tab: "Ride HUD",
-    title: "The numbers you want, nothing else",
+    title: "See the road from the saddle",
     text: "A clear metric bar over the road: power with its zone, speed, cadence, heart rate, W/kg, distance, grade and time. Choose up to ten metrics, three sizes and a preset that suits the ride.",
     points: [
-      "Minimap with the route's elevation profile",
+      "First-person cockpit with the metrics moved to the side",
       "Keyboard shortcuts for pause, lap, camera and HUD",
       "Recorded on your device every second",
     ],
-    shot: "ride-hud",
+    shot: "first-person-ride",
     href: "/docs/user/ride-hud/",
     linkText: "Read the ride screen",
   },
@@ -82,7 +82,7 @@ const stops: TourStop[] = [
     title: "Make the rider yours",
     text: "Turn a live 3D preview of your rider and bike, then change kit, accessories, body, frame and wheels. Looks only: appearance never changes your speed or power.",
     points: [
-      "Five categories, changes save automatically",
+      "Rider presets, skin tones and bike accessories",
       "Frames and wheels that fit together",
       "Export and restore your look",
     ],
@@ -93,6 +93,17 @@ const stops: TourStop[] = [
 ];
 
 const gallery = [
+  {
+    name: "stity-town" as const,
+    caption: "Tour de Štíty through the town centre",
+  },
+  { name: "stity-countryside" as const, caption: "The roads outside Štíty" },
+  { name: "first-person-ride" as const, caption: "First-person cockpit" },
+  { name: "cafe-stop" as const, caption: "A roadside café break" },
+  {
+    name: "cafe-first-person" as const,
+    caption: "Café stop from the rider's seat",
+  },
   { name: "home" as const, caption: "Home: three steps to your first ride" },
   { name: "ride-hud" as const, caption: "Riding with the full HUD" },
   { name: "route-detail" as const, caption: "Route profile before you ride" },
@@ -115,33 +126,31 @@ const faq = [
   },
   {
     q: "Does it work offline?",
-    a: "Yes for the virtual trainer, local routes, workouts, recording and FIT export once installed. Searching for new Quick Ride routes and downloading real terrain need the internet.",
+    a: "You need an internet connection to sign in and start a ride in the hosted beta. Route searches, new terrain downloads and cross-device sync also need a connection.",
   },
   {
     q: "Where are my rides stored?",
-    a: "On your own device. Nothing is shared until you choose to export or upload a ride.",
+    a: "Full recordings stay on the device that recorded them. Finished ride summaries sync automatically on account-enabled builds when you are signed in and online.",
   },
 ];
 ---
 
 <Base
   title="Indoor cycling on real roads"
-  description="NARUZU is an indoor cycling app in public beta: pair a smart trainer, ride real and scenic roads, follow workouts in ERG mode and keep every ride on your own computer."
+  description="NARUZU is an indoor cycling app in public beta: pair a smart trainer, ride real and scenic roads, follow workouts in ERG mode and save your rides for FIT export."
 >
-  <HomeHero version={BETA_VERSION} />
+  <HomeHero />
 
   <section class="home-pillars" aria-label="NARUZU at a glance">
     <div class="nz-container nz-container--wide">
       <ul class="home-pillars__list" role="list">
         <Reveal as="li" delay={0}>
-          <strong>120</strong>
-          <span>
-            built-in roads in the beta, plus Quick Ride and your own GPX
-          </span>
+          <strong>GPX</strong>
+          <span>ride built-in routes or import your own road</span>
         </Reveal>
         <Reveal as="li" delay={90}>
-          <strong>12</strong>
-          <span>ready workouts, including a guided FTP ramp test</span>
+          <strong>ERG</strong>
+          <span>structured workouts and a guided FTP ramp test</span>
         </Reveal>
         <Reveal as="li" delay={180}>
           <strong>1 s</strong>
@@ -180,7 +189,7 @@ const faq = [
     id="tour"
     eyebrow="Feature tour"
     title="See the app, screen by screen"
-    intro="Real screenshots from the public beta. Pick a feature to see what it does."
+    intro="See the ride controls and the simulator in action."
     width="wide"
     tone="raised"
   >
@@ -201,7 +210,7 @@ const faq = [
     id="gallery"
     eyebrow="Gallery"
     title="Screens from the beta"
-    intro="Captured from version 0.1.0-beta.1. Select a screenshot to see it larger; use the arrow keys to move between them."
+    intro="In-game captures from the browser beta and current development builds. Select a screenshot to enlarge it."
     width="wide"
     tone="raised"
   >
@@ -217,50 +226,24 @@ const faq = [
     <div class="get">
       <Reveal class="get__card get__card--main">
         <p class="get__status">
-          <span aria-hidden="true"></span>
-          {RELEASE.published ? "Open beta" : "Closed beta"} · {BETA_VERSION}
+          <span aria-hidden="true"></span> Browser beta available
         </p>
-        {RELEASE.published ? (
-          <>
-            <h3>Download the Windows beta</h3>
-            <p>
-              A free installer or a portable ZIP, with a SHA-256 checksum for
-              each file. The beta is not code-signed, so Windows will ask you to
-              confirm once.
-            </p>
-            <p>
-              The User guide walks you through installing it, the Windows
-              warning and your first ride.
-            </p>
-            <div class="get__actions">
-              <Button href="/download/">Download the beta</Button>
-              <Button href="/docs/user/install/" variant="secondary">
-                How to install
-              </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <h3>Shared personally, for now</h3>
-            <p>
-              There is no public download yet. The beta is passed on personally
-              to a small group of testers, as a Windows installer or a portable
-              ZIP with a checksum list. If you know the people running the beta,
-              ask them for access.
-            </p>
-            <p>
-              When you have a copy, the User guide walks you through installing
-              it, the Windows warning for an unsigned build, and your first
-              ride.
-            </p>
-            <div class="get__actions">
-              <Button href="/docs/user/install/">How to install</Button>
-              <Button href="/about/" variant="secondary">
-                About the app
-              </Button>
-            </div>
-          </>
-        )}
+        <h3>Start in your browser</h3>
+        <p>
+          Open NARUZU in Chrome or Edge. Sign in with email or Google, then pair
+          a trainer or choose the virtual trainer.
+        </p>
+        <p>
+          {RELEASE.published
+            ? "A Windows installer and portable ZIP are also available."
+            : "Windows builds are shared with testers. The download page shows public installer availability."}
+        </p>
+        <div class="get__actions">
+          <Button href={BROWSER_BETA_URL}>Open browser beta</Button>
+          <Button href="/docs/user/first-run-and-account/" variant="secondary">
+            First-ride guide
+          </Button>
+        </div>
       </Reveal>
       <Reveal class="get__card" delay={120}>
         <h3>What you need</h3>
@@ -284,7 +267,10 @@ const faq = [
           </div>
           <div>
             <dt>Internet</dt>
-            <dd>Only for new route searches and first terrain downloads.</dd>
+            <dd>
+              For sign-in, starting rides, route searches, terrain downloads and
+              sync.
+            </dd>
           </div>
         </dl>
       </Reveal>

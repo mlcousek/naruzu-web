@@ -13,6 +13,7 @@ import Reveal from "../components/Reveal.astro";
 import Shot from "../components/Shot.astro";
 import AtmospherePreview from "../components/game/AtmospherePreview.astro";
 import HudCompare from "../components/game/HudCompare.astro";
+import Gallery from "../components/Gallery.astro";
 import { SHOT_ALT } from "../lib/shots";
 
 const worlds = [
@@ -44,7 +45,7 @@ const life = [
   ],
   [
     "Life",
-    "Walkers on pavements, animals in the fields and some passing traffic on Balanced and High quality.",
+    "Walkers, animals, ambient cyclists and road traffic. Traffic and scenery density vary with quality settings.",
   ],
   [
     "Sky",
@@ -52,20 +53,22 @@ const life = [
   ],
   [
     "Cameras",
-    "Behind the rider, side, first person and cinematic, plus a photo mode from the pause sheet.",
+    "Chase, side and cinematic cameras, plus a rider-eye view with hands, handlebars and the selected glasses. Photo mode is in the pause menu.",
   ],
 ];
 
 const garage = [
   [
     "Kit",
-    "Jersey and shorts presets such as Race, Endurance, Aero, Thermal and Club, with colours.",
+    "Jersey and shorts presets, colours, helmet, glasses, gloves, socks and shoes.",
   ],
-  ["Accessories", "Helmet, glasses, gloves, socks and shoes."],
-  ["Body", "The rider's body and hair."],
+  [
+    "Body",
+    "Rider type, build, hair and skin-tone presets with custom colours.",
+  ],
   [
     "Frame",
-    "A light road frame, a relaxed road frame, gravel, time-trial or race frames.",
+    "Road, gravel and time-trial frames, with custom bottle and cage options.",
   ],
   [
     "Wheels",
@@ -76,7 +79,7 @@ const garage = [
 const progress = [
   {
     title: "Levels and XP",
-    text: "Finished trainer rides earn XP. Your level sits on the ride screen and in Progress.",
+    text: "Earn XP as you ride and see your level on the ride screen and in Progress.",
   },
   {
     title: "Challenges and collections",
@@ -101,7 +104,7 @@ const progress = [
     eyebrow="The game"
     title="A world to ride, built around your road"
     lead="Every route becomes a place: terrain, trees, towns and sky drawn around the road while you pedal. Then make the rider on it your own."
-    image="alpine-route-data"
+    screenshot="stity-town"
     imagePosition="center 55%"
     size="compact"
   >
@@ -127,10 +130,10 @@ const progress = [
         </Reveal>
       ))}
     </ul>
-    <Reveal class="ride-shot" effect="scale" data-scrub="zoom">
+    <Reveal class="ride-shot" effect="scale">
       <Shot
-        name="ride-hud"
-        alt={SHOT_ALT["ride-hud"]}
+        name="stity-town"
+        alt={SHOT_ALT["stity-town"]}
         sizes="(min-width: 80rem) 1200px, 94vw"
       />
     </Reveal>
@@ -171,7 +174,7 @@ const progress = [
     tone="raised"
   >
     <div class="garage">
-      <Reveal class="garage__shot" effect="scale" data-scrub="zoom">
+      <Reveal class="garage__shot" effect="scale">
         <Shot
           name="garage"
           alt={SHOT_ALT.garage}
@@ -234,7 +237,7 @@ const progress = [
           a light target first.
         </p>
       </Reveal>
-      <Reveal class="split__shot" effect="scale" delay={120} data-scrub="zoom">
+      <Reveal class="split__shot" effect="scale" delay={120}>
         <Shot
           name="start-line"
           alt={SHOT_ALT["start-line"]}
@@ -283,6 +286,23 @@ const progress = [
         About the app
       </Button>
     </div>
+  </Section>
+  <Section
+    id="on-the-road"
+    title="A ride through Štíty"
+    intro="Tour de Štíty uses mapped roads and hand-built details from the Czech town. These in-game captures show the development build."
+    width="wide"
+  >
+    <Gallery
+      items={[
+        { name: "stity-countryside", caption: "Tour de Štíty outside town" },
+        { name: "first-person-ride", caption: "From the rider's eyes" },
+        { name: "cafe-stop", caption: "A café break with two other riders" },
+      ]}
+    />
+    <Button href="/docs/user/finish-and-export/#roadside-stops">
+      How roadside stops work
+    </Button>
   </Section>
 </Base>
 

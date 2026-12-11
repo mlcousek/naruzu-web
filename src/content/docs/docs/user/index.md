@@ -14,12 +14,10 @@ This guide covers the **public beta**. It tells you how to install the app, pair
 
 ## The short version
 
-| Step | What to do                                                    |
-| ---- | ------------------------------------------------------------- |
-| 1    | [Download and install](/naruzu-web/download/) the Windows app |
-| 2    | Press **RIDE** and set your weight and FTP                    |
-| 3    | Pair a trainer, or choose the **Virtual trainer**             |
-| 4    | Pick a road, press **Load ride**, then **Start ride**         |
+1. [Open the browser beta](https://naruzu.pages.dev/) or [check Windows availability](/naruzu-web/download/).
+2. [Create an account or sign in](/naruzu-web/docs/user/first-run-and-account/), then set your weight and FTP.
+3. Pair a trainer or select **Virtual trainer**.
+4. Pick a road, choose **Load ride**, then choose **Start ride**.
 
 :::note[This is a beta]
 Things that have not been checked on real hardware are marked **not yet verified** instead of promised. Loading times depend on your graphics card; see [Set up and launch a ride](/naruzu-web/docs/user/setup-and-launch/).
@@ -32,7 +30,7 @@ Things that have not been checked on real hardware are marked **not yet verified
 - Measure your FTP with a ramp test. See [Ramp test and FTP](/naruzu-web/docs/user/ramp-test-and-ftp/).
 - Watch live power, speed, heart rate and more on the [ride screen](/naruzu-web/docs/user/ride-hud/).
 - Dress your rider and bike in the [Garage](/naruzu-web/docs/user/garage/).
-- Keep your rides on your own device and export them as FIT files. See [Pause, finish and export](/naruzu-web/docs/user/finish-and-export/).
+- Sync finished ride summaries and export full recordings as FIT files. See [Pause, finish and export](/naruzu-web/docs/user/finish-and-export/).
 
 ## What is not in the public beta
 
@@ -51,17 +49,15 @@ What the project documents today:
 | Browser          | A supported desktop Chrome or Edge, for the web app. Bluetooth in the browser needs a secure page (HTTPS or localhost).                                                    |
 | Graphics         | A graphics card and driver that support WebGPU or WebGL2. Not every GPU and driver combination has been tested.                                                            |
 | Trainer          | A Bluetooth smart trainer that speaks the standard Fitness Machine (FTMS) protocol is the supported route. Real-trainer behaviour is **not yet verified** with this build. |
-| Network          | Not needed for simulation and local rides once the app is installed. Searching for new Quick Ride routes and downloading real terrain need internet.                       |
+| Network          | Required for sign-in, starting rides in the hosted beta, new route or terrain downloads and cross-device sync.                                                             |
 
 Minimum CPU, memory and disk figures have **not been measured and published** yet, so this guide does not state any. See [Performance and known issues](/naruzu-web/docs/user/performance-and-known-issues/) for what has been measured.
 
 ## Where to start
 
 1. [Download](/naruzu-web/download/) and [install NARUZU](/naruzu-web/docs/user/install/).
-2. [First run](/naruzu-web/docs/user/first-run-and-account/).
+2. [Sign in and start riding](/naruzu-web/docs/user/first-run-and-account/).
 3. [Pair your trainer and sensors](/naruzu-web/docs/user/pairing-devices/), or use the virtual trainer.
 4. [Set up and launch your first ride](/naruzu-web/docs/user/setup-and-launch/).
 
 Stuck? Go to [Troubleshooting](/naruzu-web/docs/user/troubleshooting/) or the [FAQ](/naruzu-web/docs/user/faq/).
-
-_Last verified against version 0.1.0-beta.1._

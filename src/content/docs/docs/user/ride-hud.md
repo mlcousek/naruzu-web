@@ -70,6 +70,8 @@ The **Details** drawer shows the workout controls (if any), the recording status
 
 The camera key cycles the view: behind the rider, side, first person, cinematic. You can also pick a default under Settings, Display and sound. With **Reduced motion** on, the cinematic camera stays behind the rider.
 
-Full key list: [Keyboard shortcuts and accessibility](/naruzu-web/docs/user/keyboard-and-accessibility/).
+In the current first-person view, you can see your gloves and handlebars. The selected glasses shape the view, and the ride metrics move into a translucent column at the side. The rear radar shows approaching traffic in the 3D world where traffic is enabled.
 
-_Last verified against version 0.1.0-beta.1._
+![First-person riding view with the handlebar and gloves visible.](./img/first-person-ride.webp)
+
+Full key list: [Keyboard shortcuts and accessibility](/naruzu-web/docs/user/keyboard-and-accessibility/).

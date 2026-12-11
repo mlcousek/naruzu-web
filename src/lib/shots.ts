@@ -1,5 +1,10 @@
+import cafeFirstPerson from "../content/docs/docs/user/img/cafe-first-person.webp";
+import cafeStop from "../content/docs/docs/user/img/cafe-stop.webp";
+import firstPersonRide from "../content/docs/docs/user/img/first-person-ride.webp";
+import stityCountryside from "../content/docs/docs/user/img/stity-countryside.webp";
+import stityTown from "../content/docs/docs/user/img/stity-town.webp";
 /**
- * App screenshots captured from the public beta build (0.1.0-beta.1) for the
+ * App screenshots from the beta and current development builds for the
  * User guide (src/content/docs/docs/user/img). Sources and licence: website/ASSETS.md.
  */
 import devices from "../content/docs/docs/user/img/devices.webp";
@@ -23,6 +28,12 @@ import startLine from "../content/docs/docs/user/img/start-line.webp";
 import workouts from "../content/docs/docs/user/img/workouts.webp";
 
 export const SHOTS = {
+  "stity-town": stityTown,
+  "stity-countryside": stityCountryside,
+  "first-person-ride": firstPersonRide,
+  "cafe-stop": cafeStop,
+  "cafe-first-person": cafeFirstPerson,
+
   devices,
   garage,
   home,
@@ -47,10 +58,20 @@ export type ShotName = keyof typeof SHOTS;
 
 /** Alt text for each screenshot: what it shows, in the app's own words. */
 export const SHOT_ALT: Record<ShotName, string> = {
+  "stity-town":
+    "A cyclist rides between trees and houses on the mapped Tour de Štíty route.",
+  "stity-countryside":
+    "A cyclist rounds a bend past hillside fields and houses outside Štíty.",
+  "first-person-ride":
+    "The rider's gloved hands and road-bike handlebars frame the first-person view.",
+  "cafe-stop": "Three cyclists sit at a round table outside a roadside café.",
+  "cafe-first-person":
+    "A view across the café table from the rider's seat, with two other cyclists and cups on the table.",
+
   devices:
     "The Devices screen with four cards: Smart trainer, Power source, Cadence source and Heart rate, each with a Pair button.",
   garage:
-    "The Garage, titled Make it yours: a live 3D rider on a mint road bike on the left, and the Wheels category open on the right with Deep-section selected.",
+    "The Garage, titled Make it yours, with a rider on a mint road bike and kit colours on the right.",
   home: "The app's Home screen: a Three steps to your first ride checklist above a featured route card with distance, climbing and average grade.",
   "hud-compact":
     "The ride screen with the HUD set to Compact: a slimmer metric bar over the road.",

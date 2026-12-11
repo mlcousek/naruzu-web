@@ -14,8 +14,7 @@ import Reveal from "../components/Reveal.astro";
 import Shot from "../components/Shot.astro";
 import FlowDiagram from "../components/about/FlowDiagram.astro";
 import { SHOT_ALT } from "../lib/shots";
-import { BETA_VERSION } from "../config/site";
-import { RELEASE } from "../config/release";
+import { BROWSER_BETA_URL } from "../config/site";
 
 const audiences = [
   {
@@ -35,7 +34,7 @@ const audiences = [
 const principles = [
   {
     icon: "smooth",
-    title: "Smooth, with no lag",
+    title: "Graphics that scale",
     text: "Frame time is measured, not guessed. Quality presets, adaptive resolution and a plain map view keep the ride fluid on older graphics.",
   },
   {
@@ -46,12 +45,12 @@ const principles = [
   {
     icon: "privacy",
     title: "Private by default",
-    text: "Rides, routes and workouts live on your device. Uploads start only when you press Send; the diagnostics file is never sent for you.",
+    text: "Finished ride summaries sync to your account. Full recordings and diagnostic exports are stored on your device.",
   },
   {
     icon: "offline",
-    title: "Offline-capable",
-    text: "Once installed, the virtual trainer, local routes, workouts, recording and FIT export need no network. Regional maps can be downloaded for offline Quick Ride.",
+    title: "Prepare your routes",
+    text: "Save routes and scenery on your device and export completed rides as FIT files. The hosted beta needs a connection to sign in and start a ride.",
   },
   {
     icon: "access",
@@ -61,7 +60,7 @@ const principles = [
   {
     icon: "yours",
     title: "Your files, your choice",
-    text: "Export FIT files, a full backup, your workouts as ZWO and your routes as GPX. Moving to another computer is a backup and a restore.",
+    text: "Export FIT files, a full backup, your workouts as ZWO and your routes as GPX. Use the same account to sync ride progress and a backup to transfer full recordings.",
   },
 ];
 
@@ -164,7 +163,7 @@ const credits = [
     image="coastal-road"
     size="compact"
   >
-    <Button href="/docs/user/">Get started</Button>
+    <Button href={BROWSER_BETA_URL}>Open browser beta</Button>
     <Button href="/game/" variant="secondary">
       See the riding world
     </Button>
@@ -183,16 +182,9 @@ const credits = [
           lets you export it as a FIT file.
         </p>
         <p>
-          It runs as a desktop app on Windows, with Linux packages and a browser
-          version for Chrome and Edge. It is in a{" "}
-          {RELEASE.published ? "public" : "closed public"} beta ({BETA_VERSION}
-          ):{" "}
-          {RELEASE.published
-            ? "free to download"
-            : "shared personally with a few testers, free"}
-          , unsigned and still being checked on real hardware. Career mode, real
-          race events, the coin Shop and riding companions are switched off in
-          this beta.
+          The free browser beta runs in desktop Chrome and Edge. Windows builds
+          are available to testers. Sign in with email or Google to ride and
+          back up finished ride summaries to your account.
         </p>
       </Reveal>
       <Reveal class="intro__shot" effect="scale" delay={120} data-scrub="zoom">
