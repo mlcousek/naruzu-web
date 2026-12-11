@@ -4,6 +4,7 @@
  * tokens. Component styles live next to each component.
  */
 @import "./tokens.css";
+@import "./motion.css";
 
 *,
 *::before,

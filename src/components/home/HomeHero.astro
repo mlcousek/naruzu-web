@@ -9,6 +9,7 @@
  */
 import Scenery from "../Scenery.astro";
 import Button from "../Button.astro";
+import { RELEASE } from "../../config/release";
 import { hasDeveloperDocs } from "../../config/audience.mjs";
 
 interface Props {
@@ -98,7 +99,9 @@ const SUMMIT = { x: 1500, y: 470 };
     <div class="hh__copy">
       <p class="hh__status">
         <span class="hh__status-dot" aria-hidden="true"></span>
-        Public beta {version} · shared personally with testers
+        {RELEASE.published
+          ? `Open beta ${version} · free for Windows`
+          : `Public beta ${version} · shared personally with testers`}
       </p>
       <h1 id="hh-title" class="hh__title">
         Ride real roads <span class="hh__nowrap">from home</span>
@@ -111,7 +114,16 @@ const SUMMIT = { x: 1500, y: 470 };
         world around you as you pedal. Your rides stay on your own computer.
       </p>
       <div class="hh__actions">
-        <Button href="/docs/user/">Get started</Button>
+        {RELEASE.published ? (
+          <Button href="/download/">Download the beta</Button>
+        ) : (
+          <Button href="/docs/user/">Get started</Button>
+        )}
+        {RELEASE.published && (
+          <Button href="/docs/user/" variant="secondary">
+            Get started
+          </Button>
+        )}
         {hasDeveloperDocs && (
           <Button href="/docs/dev/" variant="secondary">
             For developers

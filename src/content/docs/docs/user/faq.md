@@ -15,7 +15,7 @@ sidebar:
 
 **Where are my rides stored?** On your device. Desktop data is in `%APPDATA%\NARUZU` (Windows) or `~/.config/NARUZU` (Linux). Browser data is separate.
 
-**Can I move rides to another computer?** Use **Export full backup** and **Restore full backup** in Settings, Data and accounts. Credentials are not included.
+**Can I move rides to another computer?** Use **Export full backup** and **Restore full backup** in Settings, Data. Credentials are not included.
 
 **Which units are used?** Metric (km, kg) by default; switch to imperial in Settings, Rider.
 
@@ -26,8 +26,6 @@ sidebar:
 **Does it work offline?** Yes for simulation, local routes, workouts, recording and export once installed or cached. New Quick Ride searches need internet. See [Offline use](/naruzu-web/docs/user/offline-use/).
 
 **Can I export to Strava or Garmin?** Export a FIT file and import it on the site. Direct upload is optional and live uploads are not verified.
-
-**Is there career mode, racing, the Shop or Companions?** Not in the public beta.
 
 **Why does loading take so long?** The first load compiles graphics programs; see [launch time](/naruzu-web/docs/user/setup-and-launch/#how-long-does-loading-take-an-honest-answer).
 

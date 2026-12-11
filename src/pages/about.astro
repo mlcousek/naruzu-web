@@ -15,6 +15,7 @@ import Shot from "../components/Shot.astro";
 import FlowDiagram from "../components/about/FlowDiagram.astro";
 import { SHOT_ALT } from "../lib/shots";
 import { BETA_VERSION } from "../config/site";
+import { RELEASE } from "../config/release";
 
 const audiences = [
   {
@@ -183,14 +184,18 @@ const credits = [
         </p>
         <p>
           It runs as a desktop app on Windows, with Linux packages and a browser
-          version for Chrome and Edge. It is in a closed public beta (
-          {BETA_VERSION}): shared personally with a few testers, free, unsigned
-          and still being checked on real hardware. Career mode, real race
-          events, the coin Shop and riding companions are switched off in this
-          beta.
+          version for Chrome and Edge. It is in a{" "}
+          {RELEASE.published ? "public" : "closed public"} beta ({BETA_VERSION}
+          ):{" "}
+          {RELEASE.published
+            ? "free to download"
+            : "shared personally with a few testers, free"}
+          , unsigned and still being checked on real hardware. Career mode, real
+          race events, the coin Shop and riding companions are switched off in
+          this beta.
         </p>
       </Reveal>
-      <Reveal class="intro__shot" effect="scale" delay={120}>
+      <Reveal class="intro__shot" effect="scale" delay={120} data-scrub="zoom">
         <Shot
           name="home"
           alt={SHOT_ALT.home}

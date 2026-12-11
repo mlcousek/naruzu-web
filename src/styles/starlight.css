@@ -4,6 +4,7 @@
  * Loaded through `customCss` in astro.config.mjs.
  */
 @import "./tokens.css";
+@import "./motion.css";
 
 @layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils, nz;
 
@@ -31,6 +32,17 @@
   --sl-color-hairline: #1d3d45;
   --sl-color-hairline-shade: #01141a;
 
+  /* Callouts: note = contour teal, tip = mint, caution = amber, danger = red. */
+  --sl-color-blue-low: #0b2a31;
+  --sl-color-blue: #39717a;
+  --sl-color-blue-high: #9fd6df;
+  --sl-color-purple-low: #0d2a22;
+  --sl-color-purple: #4f9a78;
+  --sl-color-purple-high: #a9dcc2;
+  --sl-color-orange-low: #3a2612;
+  --sl-color-orange: #ffaa5c;
+  --sl-color-orange-high: #ffd2a6;
+
   --sl-nav-height: 4rem;
   --sl-text-2xs: 0.75rem; /* the 12 px floor */
   --sl-menu-button-size: 2.75rem; /* 44 px target */
@@ -57,6 +69,16 @@
   --sl-color-hairline-light: #c5d8d7;
   --sl-color-hairline: #c5d8d7;
   --sl-color-hairline-shade: #c5d8d7;
+
+  --sl-color-blue-low: #d9ecef;
+  --sl-color-blue: #2f6a74;
+  --sl-color-blue-high: #174850;
+  --sl-color-purple-low: #dcefe5;
+  --sl-color-purple: #3f8a68;
+  --sl-color-purple-high: #1d5a40;
+  --sl-color-orange-low: #f6dcc6;
+  --sl-color-orange: #c8651a;
+  --sl-color-orange-high: #7a3304;
 }
 
 @layer nz {
@@ -113,6 +135,68 @@
   .sl-badge,
   kbd {
     font-size: max(0.75rem, 1em);
+  }
+
+  /* Callouts, tables and code read as panels, like the cards on the site. */
+  .sl-markdown-content .starlight-aside {
+    border-radius: var(--nz-radius);
+    border-inline-start-width: 0.3rem;
+  }
+  .sl-markdown-content table {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--nz-radius);
+  }
+  .sl-markdown-content :is(th, td) {
+    padding: 0.65rem 0.9rem;
+  }
+  .sl-markdown-content thead th {
+    background: var(--nz-panel-strong);
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .sl-markdown-content tbody tr:nth-child(even) td {
+    background: color-mix(in srgb, var(--nz-panel) 55%, transparent);
+  }
+  .sl-markdown-content img {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--nz-radius);
+    box-shadow: 0 24px 50px -30px #000c;
+  }
+  .sl-markdown-content .sl-heading-wrapper.level-h2 {
+    padding-top: var(--nz-space-2);
+  }
+
+  /* Link cards and steps get the same hover lift as the marketing cards. */
+  .sl-link-card {
+    border-radius: var(--nz-radius);
+    background: var(--nz-glass);
+    transition:
+      border-color var(--nz-dur) ease,
+      translate var(--nz-dur) var(--nz-ease-out),
+      box-shadow var(--nz-dur) ease;
+  }
+  .sl-link-card:hover {
+    border-color: var(--nz-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sl-link-card:hover {
+      translate: 0 -3px;
+      box-shadow: 0 18px 40px -24px #000c;
+    }
+    /* The table of contents marker slides to the section you are reading. */
+    starlight-toc a,
+    mobile-starlight-toc a {
+      transition:
+        color var(--nz-dur-fast) ease,
+        padding var(--nz-dur) var(--nz-ease-out);
+    }
+    starlight-toc a:hover {
+      padding-inline-start: 0.25rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

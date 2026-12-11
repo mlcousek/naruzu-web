@@ -17,6 +17,7 @@ import FeatureTour, {
 } from "../components/home/FeatureTour.astro";
 import HudDemo from "../components/home/HudDemo.astro";
 import { BETA_VERSION } from "../config/site";
+import { RELEASE } from "../config/release";
 
 const stops: TourStop[] = [
   {
@@ -216,25 +217,50 @@ const faq = [
     <div class="get">
       <Reveal class="get__card get__card--main">
         <p class="get__status">
-          <span aria-hidden="true"></span> Closed beta · {BETA_VERSION}
+          <span aria-hidden="true"></span>
+          {RELEASE.published ? "Open beta" : "Closed beta"} · {BETA_VERSION}
         </p>
-        <h3>Shared personally, for now</h3>
-        <p>
-          There is no public download yet. The beta is passed on personally to a
-          small group of testers, as a Windows installer or a portable ZIP with
-          a checksum list. If you know the people running the beta, ask them for
-          access.
-        </p>
-        <p>
-          When you have a copy, the User guide walks you through installing it,
-          the Windows warning for an unsigned build, and your first ride.
-        </p>
-        <div class="get__actions">
-          <Button href="/docs/user/install/">How to install</Button>
-          <Button href="/about/" variant="secondary">
-            About the app
-          </Button>
-        </div>
+        {RELEASE.published ? (
+          <>
+            <h3>Download the Windows beta</h3>
+            <p>
+              A free installer or a portable ZIP, with a SHA-256 checksum for
+              each file. The beta is not code-signed, so Windows will ask you to
+              confirm once.
+            </p>
+            <p>
+              The User guide walks you through installing it, the Windows
+              warning and your first ride.
+            </p>
+            <div class="get__actions">
+              <Button href="/download/">Download the beta</Button>
+              <Button href="/docs/user/install/" variant="secondary">
+                How to install
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h3>Shared personally, for now</h3>
+            <p>
+              There is no public download yet. The beta is passed on personally
+              to a small group of testers, as a Windows installer or a portable
+              ZIP with a checksum list. If you know the people running the beta,
+              ask them for access.
+            </p>
+            <p>
+              When you have a copy, the User guide walks you through installing
+              it, the Windows warning for an unsigned build, and your first
+              ride.
+            </p>
+            <div class="get__actions">
+              <Button href="/docs/user/install/">How to install</Button>
+              <Button href="/about/" variant="secondary">
+                About the app
+              </Button>
+            </div>
+          </>
+        )}
       </Reveal>
       <Reveal class="get__card" delay={120}>
         <h3>What you need</h3>

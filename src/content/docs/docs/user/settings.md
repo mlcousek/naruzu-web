@@ -1,11 +1,11 @@
 ---
 title: Settings
-description: Rider profile and units, display and sound, data and accounts, backups, and advanced options.
+description: Rider profile and units, display and sound, data, backups, and advanced options.
 sidebar:
   order: 13
 ---
 
-Settings has four tabs: **Rider**, **Display and sound**, **Data and accounts** and **Advanced**.
+Settings has four tabs: **Rider**, **Display and sound**, **Data** and **Advanced**.
 
 ## Rider
 
@@ -27,17 +27,17 @@ Settings has four tabs: **Rider**, **Display and sound**, **Data and accounts** 
 - **Renderer:** Automatic or WebGL 2, the most compatible.
 - **Reduced motion** and **Adaptive resolution** (may change sharpness while riding).
 - **Atmosphere:** scenery (forest, farmland, alpine), season, weather, road surface and a world clock (fixed time of day, follow my clock, or speeded-up day). Wind and weather are for looks only and never change trainer resistance or speed.
-- **Sound:** off by default; "Sound starts only when you enable it". Separate volume and mute for menu music, ride environment and ride alerts, and a **Test alert** button. **Open Spotify externally** opens Spotify outside NARUZU; it plays independently and refusing it never prevents a ride.
+- **Sound:** off by default; "Sound starts only when you enable it". Separate volume and mute for menu music, ride environment and ride alerts, and a **Test alert** button.
 
 ![Settings, Display and sound at 390 pixels wide.](./img/mobile-settings.webp)
 
 Changes save automatically and apply to your next view of the ride world.
 
-## Data and accounts
+## Data
 
-![Settings, Data and accounts with backup, storage, connections and privacy.](./img/settings-data.webp)
+![Settings, Data with backup, storage and connections.](./img/settings-data.webp)
 
-- **Backups.** **Export full backup** keeps your profile, rides, routes, workouts and rewards in one file (up to 400 MB). **Restore full backup** replaces this device's data after keeping a copy of everything first. Account credentials are never included. **Profile only** exports just profile and settings.
+- **Backups.** **Export full backup** keeps your profile, rides, routes, workouts and rewards in one file (up to 400 MB). **Restore full backup** replaces this device's data after keeping a copy of everything first. Saved credentials for other services are never included. **Profile only** exports just profile and settings.
 - **Storage used** shows what takes space and offers cleanup such as deleting rides older than a year. Cleanup never deletes rides unless you choose rides.
 - **Connections and uploads:** optional Intervals.icu and Strava links and an upload outbox; see [Pause, finish and export](/naruzu-web/docs/user/finish-and-export/).
 - **Offline maps** (desktop app) and **About this copy**, see [Offline use](/naruzu-web/docs/user/offline-use/).

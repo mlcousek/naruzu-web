@@ -35,7 +35,7 @@ For a workout on a Bluetooth ride you also get a checkbox to use the trainer's E
 
 ## What the launch screen does
 
-After you choose Load ride, a launch screen works through the steps Road, Terrain and map, Graphics and World. When it is ready you see "On the start line" with the distance, climbing and profile of your road, your power source and workout, and a **Start ride** button. **Space** or **Enter** starts the ride; **Esc** cancels and keeps your setup. **Change setup** goes back.
+After you choose Load ride, a launch screen works through the steps Road, Terrain and map, Graphics and World. When it is ready you see "On the start line" as a centred card over the 3D start scene, with the distance, climbing and highest point of your road, your power source (and trainer state) and workout, and a **Start ride** button. **Space** or **Enter** starts the ride; **Esc** cancels and keeps your setup. **Change setup** goes back.
 
 ![The start line: route facts, elevation profile, Power source Virtual trainer, Workout No workout, and a Start ride button.](./img/start-line.webp)
 

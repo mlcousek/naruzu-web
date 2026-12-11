@@ -1,0 +1,964 @@
+---
+/**
+ * Download the beta: the Windows installer and portable ZIP from the GitHub
+ * release, their sizes and SHA-256 sums (src/config/release.json, written by
+ * scripts/release.mjs in the private repository), what to expect from an
+ * unsigned build and what is not available yet. While `RELEASE.published` is
+ * false no download link is rendered, so the page never points at a file that
+ * does not exist.
+ *
+ * Motion: staggered reveals, a rotating light around the recommended card, a
+ * pointer spotlight, a download-arrow loop, copy-to-clipboard for each sum
+ * (needs JavaScript, hidden without it), a progress fill on the download
+ * button, a line that draws between the steps and a typed PowerShell command.
+ * All of it is CSS or lib/motion.ts and is off under reduced motion.
+ */
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import Reveal from "../components/Reveal.astro";
+import { url } from "../lib/url";
+import {
+  RELEASE,
+  assetUrl,
+  formatSize,
+  installer,
+  portable,
+  releaseUrl,
+  sumsUrl,
+  type ReleaseFile,
+} from "../config/release";
+
+const published = RELEASE.published;
+
+const facts = [
+  { icon: "free", text: "Free during the beta" },
+  { icon: "account", text: "No account needed" },
+  { icon: "offline", text: "Rides offline once installed" },
+  { icon: "local", text: "Your rides stay on your computer" },
+];
+
+const downloads: {
+  file: ReleaseFile | undefined;
+  icon: "setup" | "zip";
+  title: string;
+  badge?: string;
+  text: string;
+  cta: string;
+}[] = [
+  {
+    file: installer,
+    icon: "setup",
+    title: "Installer",
+    badge: "Recommended",
+    text: "A normal Windows Setup. It installs for your user only, needs no administrator rights, adds a Start menu entry and a desktop shortcut, and can be removed from Settings, Apps. Your rides stay when you uninstall.",
+    cta: "Download the installer",
+  },
+  {
+    file: portable,
+    icon: "zip",
+    title: "Portable ZIP",
+    text: "No installation: extract the ZIP into a new, empty folder and run NARUZU.exe. Good for a USB stick or a quick try; nothing is added to Windows.",
+    cta: "Download the ZIP",
+  },
+];
+
+const steps = [
+  {
+    title: "Run it, then allow it once",
+    text: "The beta is not code-signed, so Windows SmartScreen will probably say “Windows protected your PC”. This is expected for an unsigned build. Choose More info, then Run anyway.",
+  },
+  {
+    title: "Check the file",
+    text: "In PowerShell, run the command below and compare the result with the SHA-256 shown on this page or in SHA256SUMS.txt. If the values differ, do not run the file.",
+  },
+  {
+    title: "Ride",
+    text: "Press RIDE, set your weight and FTP, pick a road and pair a trainer or use the virtual one. Everything stays on your computer.",
+  },
+];
+
+const later = [
+  {
+    title: "Linux",
+    text: "AppImage, deb and tar.gz packages are built, but the app has not been run on a real Linux desktop yet, so they are not offered here.",
+  },
+  {
+    title: "Browser version",
+    text: "The web app runs in desktop Chrome or Edge in development. There is no hosted copy yet.",
+  },
+  {
+    title: "iPhone",
+    text: "Not supported yet and not verified.",
+  },
+];
+
+const checkCommand = installer
+  ? `Get-FileHash .\\${installer.file} -Algorithm SHA256`
+  : "Get-FileHash .\\<downloaded file> -Algorithm SHA256";
+---
+
+<Base
+  title="Download the beta"
+  description={`Download the NARUZU ${RELEASE.version} beta for Windows: a free installer or portable ZIP for the indoor cycling app, with SHA-256 checksums.`}
+>
+  <Hero
+    eyebrow={`Download · Beta ${RELEASE.version}`}
+    title="Get the NARUZU beta"
+    lead="Free for Windows 10 and 11. Pair your smart trainer or use the virtual one, and ride real roads from home."
+    image="lake-road"
+    size="compact"
+  >
+    {
+      published ? (
+        <Button href="#files">Choose a download</Button>
+      ) : (
+        <Button href="/docs/user/install/">How installing works</Button>
+      )
+    }
+    <Button href="/docs/user/changelog/" variant="secondary">
+      What is new
+    </Button>
+  </Hero>
+
+  <div class="dl-facts nz-container nz-container--wide">
+    <ul role="list">
+      {
+        facts.map((fact, i) => (
+          <Reveal as="li" delay={i * 80} effect="scale" class="dl-fact">
+            <span class="dl-fact__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                {fact.icon === "free" && (
+                  <>
+                    <circle cx="16" cy="16" r="11" />
+                    <path d="M16 9 V23 M20 12.5 C 18.5 11 13 11 13 14.5 C 13 18 20 16 20 19.5 C 20 23 14 23 12 21" />
+                  </>
+                )}
+                {fact.icon === "account" && (
+                  <>
+                    <circle cx="16" cy="11" r="4.5" />
+                    <path d="M7 26 C 8 19 24 19 25 26" />
+                    <path d="M5 5 L27 27" />
+                  </>
+                )}
+                {fact.icon === "offline" && (
+                  <>
+                    <path d="M5 13 a16 16 0 0 1 22 0 M9 17 a10 10 0 0 1 14 0 M13 21 a4 4 0 0 1 6 0" />
+                    <path d="M4 4 L28 28" />
+                  </>
+                )}
+                {fact.icon === "local" && (
+                  <>
+                    <rect x="5" y="7" width="22" height="15" rx="2.5" />
+                    <path d="M12 27 H20 M16 22 V27" />
+                  </>
+                )}
+              </svg>
+            </span>
+            <span>{fact.text}</span>
+          </Reveal>
+        ))
+      }
+    </ul>
+  </div>
+
+  <Section
+    id="files"
+    eyebrow="Windows"
+    title="Pick how to install"
+    intro={`Version ${RELEASE.version}, built ${RELEASE.buildDate}. 64-bit Windows 10 or 11.`}
+    width="wide"
+  >
+    <p class:list={["dl-status", { "dl-status--live": published }]}>
+      <span class="dl-status__dot" aria-hidden="true"></span>
+      {published ? "Available now" : "Not open yet"}
+    </p>
+    {
+      !published && (
+        <p class="dl-notice" role="status">
+          <strong>The first public download is not open yet.</strong> This page
+          will show the files, sizes and checksums as soon as it is.
+        </p>
+      )
+    }
+    <ul class="dl-grid" role="list">
+      {
+        downloads.map(
+          (item, i) =>
+            item.file && (
+              <Reveal
+                as="li"
+                delay={i * 120}
+                class:list={["dl-card", { "dl-card--main": i === 0 }]}
+                data-spotlight
+              >
+                <div class="dl-card__head">
+                  <span class="dl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32">
+                      {item.icon === "setup" ? (
+                        <>
+                          <path
+                            class="dl-icon__arrow"
+                            d="M16 4 V18 M10 13 L16 19 L22 13"
+                          />
+                          <path d="M6 22 V26 H26 V22" />
+                        </>
+                      ) : (
+                        <>
+                          <path d="M7 6 H25 V26 H7 Z" />
+                          <path
+                            class="dl-icon__arrow"
+                            d="M16 6 V9 M16 11 V14 M16 16 V19"
+                          />
+                          <rect x="13.5" y="19" width="5" height="5" rx="1" />
+                        </>
+                      )}
+                    </svg>
+                  </span>
+                  <h3>{item.title}</h3>
+                  {item.badge && <span class="dl-badge">{item.badge}</span>}
+                </div>
+                <p>{item.text}</p>
+                <dl class="dl-meta">
+                  <div>
+                    <dt>File</dt>
+                    <dd>
+                      <code>{item.file.file}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Size</dt>
+                    <dd>{formatSize(item.file.bytes)}</dd>
+                  </div>
+                  <div>
+                    <dt>SHA-256</dt>
+                    <dd class="dl-hashrow">
+                      <code class="dl-hash">{item.file.sha256}</code>
+                      <button
+                        type="button"
+                        class="dl-copy"
+                        data-copy={item.file.sha256}
+                        aria-label={`Copy the SHA-256 of ${item.file.file}`}
+                      >
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <g class="dl-copy__copy">
+                            <rect x="7" y="7" width="9" height="9" rx="1.8" />
+                            <path d="M13 7 V5 a1.8 1.8 0 0 0 -1.8 -1.8 H5 a1.8 1.8 0 0 0 -1.8 1.8 v6.2 A1.8 1.8 0 0 0 5 13 H7" />
+                          </g>
+                          <path class="dl-copy__ok" d="M4.5 10.5 L8.5 14.5 L16 6" />
+                        </svg>
+                        <span class="dl-copy__label">Copy</span>
+                      </button>
+                    </dd>
+                  </div>
+                </dl>
+                {published && (
+                  <div class="dl-card__actions">
+                    <Button
+                      href={assetUrl(item.file.file)}
+                      variant={i === 0 ? "primary" : "secondary"}
+                      data-download
+                    >
+                      <span data-download-label>{item.cta}</span>
+                    </Button>
+                  </div>
+                )}
+              </Reveal>
+            ),
+        )
+      }
+    </ul>
+    <p class="nz-visually-hidden" role="status" data-copy-status></p>
+    {
+      published && (
+        <p class="dl-links">
+          <a href={sumsUrl}>SHA256SUMS.txt</a>
+          <span aria-hidden="true">·</span>
+          <a href={releaseUrl}>Release notes on GitHub</a>
+        </p>
+      )
+    }
+  </Section>
+
+  <Section
+    eyebrow="Before you run it"
+    title="Three things to know"
+    intro="This is an early beta, shared openly. It is free, unsigned and still being checked on real hardware."
+    width="wide"
+    tone="raised"
+  >
+    <Reveal effect="fade" class="dl-steps-wrap">
+      <ol class="dl-steps" role="list">
+        {
+          steps.map((step, i) => (
+            <Reveal as="li" delay={i * 140} class="dl-step" data-spotlight>
+              <span class="dl-step__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              {i === 1 && (
+                <pre class="dl-code"><code class="dl-code__text" style={`--chars: ${checkCommand.length}`}>{checkCommand}</code></pre>
+              )}
+            </Reveal>
+          ))
+        }
+      </ol>
+    </Reveal>
+    <p class="dl-fine">
+      A matching checksum shows the file is the one listed and arrived intact.
+      It does not prove who built it, because the build is unsigned. Installing
+      means you accept the licence agreement shown in the installer. NARUZU does
+      not update itself: to update, install the newer version over the old one.
+      Your data lives in <code>%APPDATA%\NARUZU</code> and is kept.
+    </p>
+  </Section>
+
+  <Section
+    eyebrow="Not yet"
+    title="Other ways to ride"
+    intro="These are not offered for download because they have not been verified."
+    width="wide"
+  >
+    <ul class="dl-later" role="list">
+      {
+        later.map((item, i) => (
+          <Reveal as="li" delay={i * 90} class="dl-later__item">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </Reveal>
+        ))
+      }
+    </ul>
+    <p class="dl-fine">
+      Need help? Read{" "}
+      <a href={url("/docs/user/install/")}>Install</a>,{" "}
+      <a href={url("/docs/user/troubleshooting/")}>Troubleshooting</a> and{" "}
+      <a href={url("/docs/user/performance-and-known-issues/")}>
+        Performance and known issues
+      </a>.
+    </p>
+  </Section>
+</Base>
+
+<script>
+  // Copy a checksum, and give feedback on the download button. Both are
+  // enhancements: without JavaScript the sums are selectable text and the
+  // links are ordinary downloads.
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.cssText = "position:fixed;opacity:0";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    const label = button.querySelector<HTMLElement>(".dl-copy__label");
+    let timer = 0;
+    button.addEventListener("click", async () => {
+      const ok = await copyText(button.dataset.copy ?? "");
+      button.dataset.state = ok ? "done" : "failed";
+      if (label) label.textContent = ok ? "Copied" : "Press Ctrl+C";
+      if (status) status.textContent = ok ? "SHA-256 copied to the clipboard." : "Copying failed. Select the sum and press Ctrl+C.";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        delete button.dataset.state;
+        if (label) label.textContent = "Copy";
+      }, 2200);
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("a[data-download]").forEach((link) => {
+    const label = link.querySelector<HTMLElement>("[data-download-label]");
+    const original = label?.textContent ?? "";
+    let timer = 0;
+    link.addEventListener("click", () => {
+      link.classList.add("is-starting");
+      if (label) label.textContent = "Starting download…";
+      if (status) status.textContent = "Your download is starting.";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        link.classList.remove("is-starting");
+        if (label) label.textContent = original;
+      }, 3200);
+    });
+  });
+</script>
+
+<style is:global>
+  /* Facts strip, overlapping the hero's lower edge like the home page pillars. */
+  .dl-facts {
+    position: relative;
+    z-index: 1;
+    margin-top: -2.25rem;
+  }
+  .dl-facts ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--nz-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dl-fact {
+    display: flex;
+    align-items: center;
+    gap: var(--nz-space-3);
+    padding: var(--nz-space-3) var(--nz-space-4);
+    border: 1px solid var(--nz-line-soft);
+    border-radius: var(--nz-radius);
+    background: var(--nz-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: var(--nz-fs-sm);
+    font-weight: 600;
+    color: var(--nz-text);
+  }
+  .dl-fact__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--nz-accent) 14%, transparent);
+    color: var(--nz-accent);
+  }
+  .dl-fact__icon svg,
+  .dl-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Availability pill with a pulsing dot. */
+  .dl-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 var(--nz-space-5);
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--nz-line);
+    border-radius: var(--nz-radius-pill);
+    font-size: var(--nz-fs-sm);
+    font-weight: 700;
+    color: var(--nz-muted);
+  }
+  .dl-status__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--nz-muted);
+  }
+  .dl-status--live {
+    border-color: color-mix(in srgb, var(--nz-mint) 60%, transparent);
+    color: var(--nz-mint);
+  }
+  .dl-status--live .dl-status__dot {
+    background: var(--nz-mint);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--nz-mint) 70%, transparent);
+  }
+  .dl-notice {
+    margin: 0 0 var(--nz-space-6);
+    padding: var(--nz-space-4) var(--nz-space-5);
+    border: 1px solid var(--nz-accent);
+    border-radius: var(--nz-radius-lg);
+    background: var(--nz-glass);
+    color: var(--nz-text);
+  }
+
+  .dl-grid,
+  .dl-steps,
+  .dl-later {
+    display: grid;
+    gap: var(--nz-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dl-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  }
+  .dl-steps,
+  .dl-later {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .dl-card,
+  .dl-step,
+  .dl-later__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nz-space-3);
+    padding: var(--nz-space-6);
+    border: 1px solid var(--nz-line-soft);
+    border-radius: var(--nz-radius-lg);
+    background: var(--nz-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .dl-card h3,
+  .dl-step h3,
+  .dl-later__item h3 {
+    margin: 0;
+    font-family: var(--nz-font-display);
+    font-size: var(--nz-fs-h3);
+    font-weight: 600;
+    line-height: var(--nz-lh-snug);
+  }
+  .dl-card p,
+  .dl-step p,
+  .dl-later__item p {
+    margin: 0;
+    color: var(--nz-muted);
+  }
+  .dl-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nz-space-3);
+  }
+  .dl-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--nz-accent) 14%, transparent);
+    color: var(--nz-accent);
+    overflow: hidden;
+  }
+  .dl-badge {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--nz-accent);
+    border-radius: 999px;
+    font-size: var(--nz-fs-min);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nz-accent);
+  }
+  .dl-meta {
+    display: grid;
+    gap: var(--nz-space-2);
+    margin: var(--nz-space-2) 0 0;
+    font-size: var(--nz-fs-sm);
+  }
+  .dl-meta > div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--nz-space-3);
+  }
+  .dl-meta dt {
+    color: var(--nz-muted);
+  }
+  .dl-meta dd {
+    margin: 0;
+    min-width: 0;
+  }
+  .dl-meta code,
+  .dl-code {
+    font-family: var(--nz-font-data);
+  }
+  .dl-meta code {
+    overflow-wrap: anywhere;
+    color: var(--nz-text);
+  }
+  .dl-hashrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--nz-space-2);
+  }
+  .dl-hash {
+    flex: 1 1 14rem;
+    font-size: var(--nz-fs-min);
+    user-select: all;
+  }
+  .dl-card__actions {
+    margin-top: auto;
+    padding-top: var(--nz-space-3);
+  }
+  .dl-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nz-space-3);
+    margin: var(--nz-space-5) 0 0;
+    color: var(--nz-muted);
+  }
+  .dl-fine a,
+  .dl-links a {
+    color: var(--nz-accent);
+  }
+  .dl-fine {
+    max-width: 52rem;
+    margin: var(--nz-space-6) 0 0;
+    font-size: var(--nz-fs-sm);
+    color: var(--nz-muted);
+  }
+
+  /* Copy button: hidden without JavaScript (the sum is still selectable). */
+  .dl-copy {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--nz-line);
+    border-radius: var(--nz-radius-sm);
+    background: transparent;
+    color: var(--nz-muted);
+    font: inherit;
+    font-size: var(--nz-fs-min);
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      color var(--nz-dur-fast) ease,
+      border-color var(--nz-dur-fast) ease,
+      background-color var(--nz-dur-fast) ease;
+  }
+  .js .dl-copy {
+    display: inline-flex;
+  }
+  .dl-copy:hover,
+  .dl-copy:focus-visible {
+    border-color: var(--nz-accent);
+    color: var(--nz-text);
+  }
+  .dl-copy:focus-visible {
+    outline: var(--nz-focus-ring);
+    outline-offset: var(--nz-focus-offset);
+  }
+  .dl-copy svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dl-copy__ok {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .dl-copy[data-state="done"] {
+    border-color: var(--nz-mint);
+    background: color-mix(in srgb, var(--nz-mint) 14%, transparent);
+    color: var(--nz-mint);
+  }
+  .dl-copy[data-state="failed"] {
+    border-color: var(--nz-accent);
+    color: var(--nz-accent);
+  }
+  .dl-copy[data-state="done"] .dl-copy__copy {
+    opacity: 0;
+  }
+  .dl-copy[data-state="done"] .dl-copy__ok {
+    stroke-dashoffset: 0;
+  }
+
+  /* Steps */
+  .dl-steps-wrap {
+    position: relative;
+  }
+  .dl-step {
+    position: relative;
+  }
+  .dl-step__n {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--nz-accent);
+    color: var(--nz-on-accent);
+    font-weight: 700;
+  }
+  .dl-code {
+    margin: 0;
+    padding: var(--nz-space-3) var(--nz-space-4);
+    overflow-x: auto;
+    border: 1px solid var(--nz-line);
+    border-radius: var(--nz-radius-sm);
+    background: var(--nz-bg);
+    font-size: var(--nz-fs-sm);
+    color: var(--nz-text);
+  }
+  .dl-code code {
+    font-family: var(--nz-font-data);
+  }
+
+  @property --dl-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Rotating light around the recommended card. */
+    .dl-card--main {
+      border-color: transparent;
+      background:
+        linear-gradient(var(--nz-panel), var(--nz-panel)) padding-box,
+        conic-gradient(
+            from var(--dl-angle),
+            transparent 0 62%,
+            var(--nz-accent) 80%,
+            var(--nz-accent-strong) 88%,
+            transparent 100%
+          )
+          border-box;
+      animation: dl-spin 7s linear infinite;
+    }
+    @keyframes dl-spin {
+      to {
+        --dl-angle: 360deg;
+      }
+    }
+
+    /* Hover lift uses `translate` so it never fights the reveal's `transform`,
+       and its own transition (no stagger delay) beats Reveal's shorthand. */
+    .dl-card,
+    .dl-step,
+    .dl-later__item,
+    .dl-fact {
+      transition:
+        translate var(--nz-dur) var(--nz-ease-out),
+        border-color var(--nz-dur) ease,
+        box-shadow var(--nz-dur) ease;
+    }
+    .js .dl-card[data-reveal],
+    .js .dl-step[data-reveal],
+    .js .dl-later__item[data-reveal],
+    .js .dl-fact[data-reveal] {
+      transition:
+        opacity var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
+        transform var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
+        filter var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
+        translate var(--nz-dur) var(--nz-ease-out),
+        border-color var(--nz-dur) ease,
+        box-shadow var(--nz-dur) ease;
+    }
+    .dl-card:hover,
+    .dl-step:hover {
+      translate: 0 -4px;
+      box-shadow: 0 22px 50px -24px #000000cc;
+    }
+    .dl-card:not(.dl-card--main):hover,
+    .dl-step:hover,
+    .dl-later__item:hover,
+    .dl-fact:hover {
+      border-color: color-mix(in srgb, var(--nz-accent) 55%, transparent);
+    }
+    .dl-later__item:hover,
+    .dl-fact:hover {
+      translate: 0 -2px;
+    }
+
+    /* The arrow in each file icon drops and returns, slowly, while you look. */
+    .dl-icon__arrow {
+      animation: dl-drop 2.6s var(--nz-ease-in-out) infinite;
+    }
+    @keyframes dl-drop {
+      0%,
+      12% {
+        transform: translateY(-2px);
+        opacity: 1;
+      }
+      55% {
+        transform: translateY(4px);
+        opacity: 1;
+      }
+      70% {
+        transform: translateY(6px);
+        opacity: 0;
+      }
+      71% {
+        transform: translateY(-6px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(-2px);
+        opacity: 1;
+      }
+    }
+
+    /* Live status dot pulses. */
+    .dl-status--live .dl-status__dot {
+      animation: dl-pulse 2.2s ease-out infinite;
+    }
+    @keyframes dl-pulse {
+      70% {
+        box-shadow: 0 0 0 0.7rem transparent;
+      }
+      100% {
+        box-shadow: 0 0 0 0 transparent;
+      }
+    }
+
+    /* Copy confirmation: the tick draws itself. */
+    .dl-copy__ok {
+      transition: stroke-dashoffset 420ms var(--nz-ease-out) 60ms;
+    }
+    .dl-copy__copy {
+      transition: opacity var(--nz-dur-fast) ease;
+    }
+    .dl-copy[data-state="done"] {
+      animation: dl-pop 380ms var(--nz-ease-out);
+    }
+    @keyframes dl-pop {
+      40% {
+        transform: scale(1.08);
+      }
+    }
+
+    /* Download button: a progress fill while the browser starts the download. */
+    a[data-download].is-starting {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      pointer-events: none;
+    }
+    a[data-download].is-starting::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transform-origin: 0 50%;
+      background: #14262b40;
+      animation: dl-fill 3.2s cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+    }
+    @keyframes dl-fill {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Steps: the badges pop in, and a line draws across the three cards. */
+    .js .dl-step[data-reveal]:not([data-revealed]) .dl-step__n {
+      transform: scale(0.4);
+    }
+    .dl-step__n {
+      transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms;
+    }
+    .dl-step:hover .dl-step__n {
+      transform: rotate(-8deg) scale(1.08);
+    }
+    @media (min-width: 62rem) {
+      .dl-steps {
+        position: relative;
+      }
+      .dl-step__n {
+        position: relative;
+        z-index: 3;
+      }
+      .dl-steps::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: calc(var(--nz-space-6) + 1.125rem - 1px);
+        left: calc(var(--nz-space-6) + 2.25rem + 0.5rem);
+        /* From the first badge to the third: two columns and two gaps' share. */
+        width: calc(200% / 3 + var(--nz-space-5) * 2 / 3 - 2.25rem - 1rem);
+        height: 2px;
+        z-index: 2;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--nz-accent) 0 8px,
+          transparent 8px 16px
+        );
+        opacity: 0.55;
+        transform-origin: 0 50%;
+      }
+      .js .dl-steps-wrap:not([data-revealed]) .dl-steps::before {
+        transform: scaleX(0);
+      }
+      .dl-steps::before {
+        transition: transform 1500ms var(--nz-ease-in-out) 350ms;
+      }
+    }
+
+    /* Where scroll-driven animation exists the line is drawn by scrolling
+       instead: it reaches the third step as the row crosses the screen. */
+    @media (min-width: 62rem) {
+      @supports (animation-timeline: view()) {
+        .js .dl-steps-wrap:not([data-revealed]) .dl-steps::before,
+        .dl-steps::before {
+          transform: none;
+          transition: none;
+          animation-name: dl-line;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: view();
+          animation-range: entry 15% cover 55%;
+        }
+        @keyframes dl-line {
+          from {
+            transform: scaleX(0);
+          }
+          to {
+            transform: scaleX(1);
+          }
+        }
+      }
+    }
+
+    /* The command types itself once, with a caret, when the step appears. */
+    .js .dl-step[data-revealed] .dl-code__text {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      white-space: nowrap;
+      width: calc(var(--chars) * 1ch);
+      border-right: 2px solid var(--nz-accent);
+      animation:
+        dl-type 1.8s steps(var(--chars)) 700ms backwards,
+        dl-caret 800ms step-end 700ms 4,
+        dl-caret-off 0s 3.9s forwards;
+    }
+    .js .dl-step:not([data-revealed]) .dl-code__text {
+      visibility: hidden;
+    }
+    @keyframes dl-type {
+      from {
+        width: 0;
+      }
+    }
+    @keyframes dl-caret {
+      50% {
+        border-color: transparent;
+      }
+    }
+    @keyframes dl-caret-off {
+      to {
+        border-right-color: transparent;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dl-card--main {
+      border-color: Highlight;
+    }
+  }
+</style>

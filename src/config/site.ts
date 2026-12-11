@@ -27,6 +27,7 @@ export const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
   { label: "The game", href: "/game/" },
+  { label: "Download", href: "/download/" },
   { label: "User guide", href: "/docs/user/", section: true },
   ...(hasDeveloperDocs
     ? [{ label: "Developer docs", href: "/docs/dev/", section: true }]

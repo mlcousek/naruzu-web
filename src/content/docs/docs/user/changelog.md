@@ -14,6 +14,12 @@ sidebar:
 - Devices: power and cadence are restored the same way on web and desktop; a trainer no longer takes over a remembered power meter.
 - Fixed: Garage controls no longer clip on short windows; Home and menu artwork fades out behind the first card; phone HUD editor, 360 px HUD timer and Czech bottom-nav labels; Czech Settings, Data and accounts at 390 px; sign-in screens fill a 1920 window.
 - Text is at least 12 px everywhere and phone buttons are at least 44 px.
+- Start line: a centred glass card shows distance, climbing, highest point, power source and workout, with one **Start ride** button.
+- Garage: new two-tone icons, and a studio backdrop with a turntable dial and rim lighting for the 3D preview.
+- Settings: weight, FTP and zones are shown once, in the Rider form; the Display tab has a cleaner layout; the Spotify shortcut is removed.
+- Beta: accounts are fully hidden, your language choice from the RIDE screen is kept, and Friends and Groups are off.
+- Czech country names.
+- World: fixes a ride that drew only sky, upright guardrails, deeper water colour, haze, road wear that follows road type, more varied buildings and more life in towns (people, spectators, birds, wind).
 - World: ground no longer pokes through tunnel portals or bridge decks on open spans.
 - Fixed: the WebGL2 fallback no longer fails on `_precompilationState`, so frame measurements run on that path; the hidden HUD warm-up layer no longer shows on the launch screen.
 - The web target resolution is 1920x1080 (tests and screenshots).

@@ -223,13 +223,142 @@ export function observeReveal(root: ParentNode = document): void {
   }
   const observer = new IntersectionObserver(
     (entries) => {
+      // Items that arrive in the same frame and have no explicit delay
+      // cascade 70 ms apart, so a row of cards ripples in instead of popping.
+      let order = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        show(entry.target);
-        observer.unobserve(entry.target);
+        const el = entry.target as HTMLElement;
+        if (!el.style.getPropertyValue("--nz-reveal-delay"))
+          el.style.setProperty("--nz-reveal-delay", `${Math.min(order++, 6) * 70}ms`);
+        show(el);
+        observer.unobserve(el);
       }
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
   );
   items.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Feeds `--mx` / `--my` (pointer position inside the element, in px) to every
+ * `[data-spotlight]` panel under the cursor, for the glow in styles/motion.css.
+ * One delegated listener, one write per frame, mouse and pen only, and never
+ * under reduced motion.
+ */
+export function observeSpotlight(): void {
+  if (reducedMotion() || !matchMedia("(hover: hover)").matches) return;
+  let frame = 0;
+  let last: PointerEvent | null = null;
+  const apply = () => {
+    frame = 0;
+    const event = last;
+    const panel = (event?.target as Element | null)?.closest<HTMLElement>(
+      "[data-spotlight]",
+    );
+    if (!event || !panel) return;
+    const box = panel.getBoundingClientRect();
+    panel.style.setProperty("--mx", `${event.clientX - box.left}px`);
+    panel.style.setProperty("--my", `${event.clientY - box.top}px`);
+  };
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      last = event;
+      if (!frame) frame = requestAnimationFrame(apply);
+    },
+    { passive: true },
+  );
+}
+
+/**
+ * Fallback for `[data-scrub]` (styles/motion.css) in browsers without
+ * scroll-driven animations: writes `--nz-in` (how far the element has come
+ * into view, 0..1) and `--nz-pan` (progress from entering at the bottom to
+ * leaving at the top, 0..1) while it is near the viewport. A no-op where the
+ * CSS runs natively, and under reduced motion.
+ */
+export function observeScrub(root: ParentNode = document): void {
+  if (reducedMotion()) return;
+  if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()"))
+    return;
+  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-scrub]"));
+  if (!items.length || typeof IntersectionObserver !== "function") return;
+
+  const measure = (el: HTMLElement) => {
+    const box = el.getBoundingClientRect();
+    const vh = innerHeight;
+    el.style.setProperty(
+      "--nz-in",
+      clamp01((vh - box.top) / Math.max(box.height * 0.8, 1)).toFixed(3),
+    );
+    el.style.setProperty(
+      "--nz-pan",
+      clamp01((vh - box.top) / (vh + box.height)).toFixed(3),
+    );
+  };
+
+  const near = new Set<HTMLElement>();
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    near.forEach(measure);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) near.add(el);
+        else near.delete(el);
+        // Settle the end state of whatever just left: 1 above, 0 below.
+        measure(el);
+      }
+    },
+    { rootMargin: "12% 0px" },
+  );
+  items.forEach((el) => observer.observe(el));
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+}
+
+/**
+ * A round back-to-top button whose ring fills with the page's scroll
+ * progress. Appears after the first screen. Created here (not in markup) so
+ * pages without JavaScript carry no dead control.
+ */
+export function observeScrollTop(label = "Back to top"): void {
+  if (document.querySelector(".nz-top")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "nz-top";
+  button.setAttribute("aria-label", label);
+  button.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+  document.body.append(button);
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const progress = room > 0 ? clamp01(scrollY / room) : 0;
+    button.style.setProperty("--nz-sp", `${(progress * 360).toFixed(1)}deg`);
+    button.toggleAttribute("data-show", scrollY > innerHeight * 0.8);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  button.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+    document
+      .querySelector<HTMLElement>("#main, #_top")
+      ?.focus({ preventScroll: true });
+  });
+  update();
 }

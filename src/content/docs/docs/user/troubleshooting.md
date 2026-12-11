@@ -5,6 +5,12 @@ sidebar:
   order: 16
 ---
 
+## Installing
+
+**"Windows protected your PC".** The beta is unsigned. Click **More info**, then **Run anyway**. See [Install](/naruzu-web/docs/user/install/).
+
+**The SHA-256 does not match.** Do not run the file. Download it again from the [Download page](/naruzu-web/download/); if it still differs, stop and tell the people who sent you the link.
+
 ## Bluetooth
 
 **"Bluetooth is unavailable here."** Use the Windows app, or Chrome or Edge on HTTPS or localhost. iPhone Safari cannot pair devices.
@@ -49,11 +55,7 @@ The file must be at most 10 MB and a valid GPX or FIT with one continuous sectio
 
 ## Saving problems
 
-"Your ride could not be saved: export it now." Export the FIT or journal at once; the ride stays open and paused until saving works again. Free disk space in Settings, Data and accounts, Storage used.
-
-## Sign-in
-
-"The account server cannot be reached." Riding still works offline. Too many failed sign-ins lock you out for a few minutes.
+"Your ride could not be saved: export it now." Export the FIT or journal at once; the ride stays open and paused until saving works again. Free disk space in Settings, Data, Storage used.
 
 ## Windows blocks the installer
 

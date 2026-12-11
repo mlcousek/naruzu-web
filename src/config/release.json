@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0-beta.1",
+  "buildDate": "2026-11-30",
+  "published": false,
+  "repo": "mlcousek/naruzu-web",
+  "tag": "v0.1.0-beta.1",
+  "files": [
+    {
+      "kind": "installer",
+      "file": "NARUZU-0.1.0-beta.1-Setup-x64.exe",
+      "bytes": 314941517,
+      "sha256": "1eb226b40ed7dd609762184e46860b05b5cc794260200ade4d73e7dca6cb142a"
+    },
+    {
+      "kind": "portable",
+      "file": "NARUZU-0.1.0-beta.1-Windows-x64.zip",
+      "bytes": 372773315,
+      "sha256": "1977fe65f28773de641f5040170900af32e2215e8cad5b5dcc5a992e1392a8df"
+    }
+  ]
+}

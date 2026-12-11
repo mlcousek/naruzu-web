@@ -20,6 +20,34 @@ import { hasDeveloperDocs } from "../../config/audience.mjs";
   .
 </p>
 
+<script>
+  // Docs pages do not use the marketing layout, so load the scroll-linked
+  // motion here: headings rise as they arrive, and tables, callouts, code and
+  // screenshots settle in. Tagged after load, so a page without JavaScript is
+  // plain and complete.
+  import {
+    observeScrollTop,
+    observeScrub,
+    reducedMotion,
+  } from "../../lib/motion";
+
+  if (!reducedMotion()) {
+    const content = document.querySelector(".sl-markdown-content");
+    const tag = (selector: string, kind: string) =>
+      content?.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+        if (!el.closest("[data-scrub]")) el.dataset.scrub = kind;
+      });
+    tag(".sl-heading-wrapper.level-h2", "head");
+    tag(
+      "table, .starlight-aside, .expressive-code, pre, .sl-steps, .card-grid",
+      "block",
+    );
+    tag("p > img, p > a > img", "zoom");
+    observeScrub();
+  }
+  observeScrollTop();
+</script>
+
 <style>
   .nz-doc-footer {
     margin-top: 2rem;
