@@ -127,7 +127,7 @@ const progress = [
         </Reveal>
       ))}
     </ul>
-    <Reveal class="ride-shot" effect="scale">
+    <Reveal class="ride-shot" effect="scale" data-scrub="zoom">
       <Shot
         name="ride-hud"
         alt={SHOT_ALT["ride-hud"]}
@@ -171,7 +171,7 @@ const progress = [
     tone="raised"
   >
     <div class="garage">
-      <Reveal class="garage__shot" effect="scale">
+      <Reveal class="garage__shot" effect="scale" data-scrub="zoom">
         <Shot
           name="garage"
           alt={SHOT_ALT.garage}
@@ -234,7 +234,7 @@ const progress = [
           a light target first.
         </p>
       </Reveal>
-      <Reveal class="split__shot" effect="scale" delay={120}>
+      <Reveal class="split__shot" effect="scale" delay={120} data-scrub="zoom">
         <Shot
           name="start-line"
           alt={SHOT_ALT["start-line"]}

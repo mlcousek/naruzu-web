@@ -147,3 +147,170 @@
     transition: transform 750ms var(--nz-ease-out);
   }
 }
+
+/*
+ * Scroll-linked motion: elements marked [data-scrub] move with the scroll
+ * position instead of playing once.
+ *
+ *   data-scrub="head"   a section heading rises and fades in as it enters
+ *   data-scrub="block"  the same, smaller (docs tables, callouts, code)
+ *   data-scrub="zoom"   screenshots settle in from slightly small and low
+ *   data-scrub="frame"  an image inside overflow:hidden drifts as you pass it
+ *
+ * Browsers with scroll-driven animations (Chrome, Edge, Safari 26) run these
+ * on the compositor via `animation-timeline: view()`. Elsewhere,
+ * observeScrub() in lib/motion.ts writes --nz-in (entry progress, 0..1) and
+ * --nz-pan (progress through the viewport, 0..1) and the same end states are
+ * computed from those. Without JavaScript, or under reduced motion, nothing
+ * is hidden or moved. Individual `translate` and `scale` are used on purpose,
+ * so they compose with Reveal's `transform` and a card's hover `transform`.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands on purpose: a minifier folds the shorthand and drops the timeline. */
+    [data-scrub="head"],
+    [data-scrub="block"],
+    [data-scrub="zoom"],
+    [data-scrub="frame"] img {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+    [data-scrub="head"] {
+      animation-name: nz-scrub-head;
+      animation-range: entry 0% entry 85%;
+    }
+    [data-scrub="block"] {
+      animation-name: nz-scrub-block;
+      animation-range: entry 0% entry 70%;
+    }
+    [data-scrub="zoom"] {
+      animation-name: nz-scrub-zoom;
+      animation-range: entry 0% entry 80%;
+    }
+    [data-scrub="frame"] img {
+      scale: 1.16;
+      animation-name: nz-scrub-pan;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes nz-scrub-head {
+      from {
+        opacity: 0;
+        translate: 0 28px;
+      }
+    }
+    @keyframes nz-scrub-block {
+      from {
+        opacity: 0;
+        translate: 0 16px;
+      }
+    }
+    @keyframes nz-scrub-zoom {
+      from {
+        opacity: 0.25;
+        translate: 0 24px;
+        scale: 0.96;
+      }
+    }
+    @keyframes nz-scrub-pan {
+      from {
+        translate: 0 -6%;
+      }
+      to {
+        translate: 0 6%;
+      }
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    [data-scrub="head"] {
+      opacity: var(--nz-in, 1);
+      translate: 0 calc((1 - var(--nz-in, 1)) * 28px);
+    }
+    [data-scrub="block"] {
+      opacity: var(--nz-in, 1);
+      translate: 0 calc((1 - var(--nz-in, 1)) * 16px);
+    }
+    [data-scrub="zoom"] {
+      opacity: calc(0.25 + 0.75 * var(--nz-in, 1));
+      translate: 0 calc((1 - var(--nz-in, 1)) * 24px);
+      scale: calc(0.96 + 0.04 * var(--nz-in, 1));
+    }
+    [data-scrub="frame"] img {
+      scale: 1.16;
+      translate: 0 calc((var(--nz-pan, 0.5) - 0.5) * 12%);
+    }
+  }
+}
+
+/*
+ * Back-to-top button (observeScrollTop in lib/motion.ts). The ring is a
+ * conic gradient filled to the page's scroll progress (--nz-sp). Hidden, and
+ * out of the tab order, until the first screen has been scrolled past.
+ */
+.nz-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--nz-accent) var(--nz-sp, 0deg),
+    var(--nz-line) 0
+  );
+  color: var(--nz-text);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition:
+    opacity var(--nz-dur) ease,
+    translate var(--nz-dur) var(--nz-ease-out),
+    visibility 0s linear var(--nz-dur),
+    scale var(--nz-dur-fast) ease;
+}
+.nz-top::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--nz-panel-strong);
+}
+.nz-top svg {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--nz-dur-fast) ease;
+}
+.nz-top[data-show] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+.nz-top:hover {
+  scale: 1.08;
+}
+.nz-top:hover svg {
+  translate: 0 -2px;
+}
+.nz-top:focus-visible {
+  outline: var(--nz-focus-ring);
+  outline-offset: var(--nz-focus-offset);
+}
+@media print {
+  .nz-top {
+    display: none;
+  }
+}

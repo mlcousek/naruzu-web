@@ -5,6 +5,12 @@ sidebar:
   order: 16
 ---
 
+## Installing
+
+**"Windows protected your PC".** The beta is unsigned. Click **More info**, then **Run anyway**. See [Install](/naruzu-web/docs/user/install/).
+
+**The SHA-256 does not match.** Do not run the file. Download it again from the [Download page](/naruzu-web/download/); if it still differs, stop and tell the people who sent you the link.
+
 ## Bluetooth
 
 **"Bluetooth is unavailable here."** Use the Windows app, or Chrome or Edge on HTTPS or localhost. iPhone Safari cannot pair devices.

@@ -12,6 +12,19 @@ This guide covers the **public beta**. It tells you how to install the app, pair
 
 ![The NARUZU Home screen with a three-step checklist for your first ride and a featured route.](./img/home.webp)
 
+## The short version
+
+| Step | What to do                                                    |
+| ---- | ------------------------------------------------------------- |
+| 1    | [Download and install](/naruzu-web/download/) the Windows app |
+| 2    | Press **RIDE** and set your weight and FTP                    |
+| 3    | Pair a trainer, or choose the **Virtual trainer**             |
+| 4    | Pick a road, press **Load ride**, then **Start ride**         |
+
+:::note[This is a beta]
+Things that have not been checked on real hardware are marked **not yet verified** instead of promised. Loading times depend on your graphics card; see [Set up and launch a ride](/naruzu-web/docs/user/setup-and-launch/).
+:::
+
 ## What you can do
 
 - Ride a demo loop, a scenic ride, a real-road **Quick Ride** loop, or your own GPX route. See [Routes and Quick Ride](/naruzu-web/docs/user/routes-and-quick-ride/).
@@ -44,7 +57,7 @@ Minimum CPU, memory and disk figures have **not been measured and published** ye
 
 ## Where to start
 
-1. [Install NARUZU](/naruzu-web/docs/user/install/).
+1. [Download](/naruzu-web/download/) and [install NARUZU](/naruzu-web/docs/user/install/).
 2. [First run](/naruzu-web/docs/user/first-run-and-account/).
 3. [Pair your trainer and sensors](/naruzu-web/docs/user/pairing-devices/), or use the virtual trainer.
 4. [Set up and launch your first ride](/naruzu-web/docs/user/setup-and-launch/).

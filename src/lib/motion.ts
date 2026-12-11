@@ -271,3 +271,94 @@ export function observeSpotlight(): void {
     { passive: true },
   );
 }
+
+/**
+ * Fallback for `[data-scrub]` (styles/motion.css) in browsers without
+ * scroll-driven animations: writes `--nz-in` (how far the element has come
+ * into view, 0..1) and `--nz-pan` (progress from entering at the bottom to
+ * leaving at the top, 0..1) while it is near the viewport. A no-op where the
+ * CSS runs natively, and under reduced motion.
+ */
+export function observeScrub(root: ParentNode = document): void {
+  if (reducedMotion()) return;
+  if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()"))
+    return;
+  const items = Array.from(root.querySelectorAll<HTMLElement>("[data-scrub]"));
+  if (!items.length || typeof IntersectionObserver !== "function") return;
+
+  const measure = (el: HTMLElement) => {
+    const box = el.getBoundingClientRect();
+    const vh = innerHeight;
+    el.style.setProperty(
+      "--nz-in",
+      clamp01((vh - box.top) / Math.max(box.height * 0.8, 1)).toFixed(3),
+    );
+    el.style.setProperty(
+      "--nz-pan",
+      clamp01((vh - box.top) / (vh + box.height)).toFixed(3),
+    );
+  };
+
+  const near = new Set<HTMLElement>();
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    near.forEach(measure);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) near.add(el);
+        else near.delete(el);
+        // Settle the end state of whatever just left: 1 above, 0 below.
+        measure(el);
+      }
+    },
+    { rootMargin: "12% 0px" },
+  );
+  items.forEach((el) => observer.observe(el));
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+}
+
+/**
+ * A round back-to-top button whose ring fills with the page's scroll
+ * progress. Appears after the first screen. Created here (not in markup) so
+ * pages without JavaScript carry no dead control.
+ */
+export function observeScrollTop(label = "Back to top"): void {
+  if (document.querySelector(".nz-top")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "nz-top";
+  button.setAttribute("aria-label", label);
+  button.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';
+  document.body.append(button);
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const progress = room > 0 ? clamp01(scrollY / room) : 0;
+    button.style.setProperty("--nz-sp", `${(progress * 360).toFixed(1)}deg`);
+    button.toggleAttribute("data-show", scrollY > innerHeight * 0.8);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  button.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" });
+    document
+      .querySelector<HTMLElement>("#main, #_top")
+      ?.focus({ preventScroll: true });
+  });
+  update();
+}

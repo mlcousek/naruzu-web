@@ -16,15 +16,21 @@ NARUZU comes in four forms. Pick the one that matches your computer.
 
 ## Windows
 
-You receive one file. Only trust a file that comes from the people who distribute the beta, and ask for the matching `SHA256SUMS.txt`.
+Get the files from the [Download page](/naruzu-web/download/). It lists the installer, the portable ZIP, their sizes and their SHA-256 sums. Only trust a file that comes from there or from the people who distribute the beta.
 
-**Option A: portable ZIP (no installer).** Extract the ZIP into a new, empty folder, then run `NARUZU.exe`. You do not need Node or any other tool.
+:::note[Which one?]
+Take the **Setup file** unless you have a reason not to. Use the **portable ZIP** for a USB stick or a quick try: nothing is added to Windows.
+:::
 
-**Option B: Setup file.** Run the Setup file. It installs for your Windows user only and does not need administrator rights.
+**Option A: Setup file (recommended).** Run it. It installs for your Windows user only, does not need administrator rights, adds a Start menu entry and a desktop shortcut, and can be removed from **Settings, Apps**.
+
+**Option B: portable ZIP (no installer).** Extract the ZIP into a new, empty folder, then run `NARUZU.exe`. You do not need Node or any other tool.
 
 ### The Windows warning
 
-The beta is **not code-signed**. Windows SmartScreen will probably say "Windows protected your PC". This is expected. Click **More info**, then **Run anyway**.
+:::caution[Windows may say "Windows protected your PC"]
+The beta is **not code-signed**, so Windows SmartScreen will probably stop it the first time. This is expected for an unsigned build. Click **More info**, then **Run anyway**.
+:::
 
 Because the build is unsigned, check the file yourself. In PowerShell:
 
@@ -32,11 +38,19 @@ Because the build is unsigned, check the file yourself. In PowerShell:
 Get-FileHash .\path\to\your-downloaded-file
 ```
 
-Compare the SHA-256 value with the line for your file in `SHA256SUMS.txt`. If they match, the file is the one the list describes and was not damaged. This does **not** prove who made it, so only use files and lists from a source you trust. If the values differ, do not run the file.
+Compare the SHA-256 value with the one on the Download page or the line for your file in `SHA256SUMS.txt`. If they match, the file is the one the list describes and was not damaged. If the values differ, do not run the file.
+
+:::note
+A matching sum does **not** prove who made the file, because the build is unsigned. Only use files and lists from a source you trust.
+:::
 
 ### Where your data lives
 
-Desktop data is stored in `%APPDATA%\NARUZU` (paste that into the Explorer address bar). It stays when you update or uninstall. Do not delete it.
+Desktop data is stored in `%APPDATA%\NARUZU` (paste that into the Explorer address bar). It stays when you update or uninstall.
+
+:::tip
+Do not delete that folder: it holds your profile, saved rides and settings. To move to another computer, use a full backup (see [Settings](/naruzu-web/docs/user/settings/)).
+:::
 
 ### Updating
 

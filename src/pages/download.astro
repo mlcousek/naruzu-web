@@ -865,13 +865,23 @@ const checkCommand = installer
       transform: rotate(-8deg) scale(1.08);
     }
     @media (min-width: 62rem) {
+      .dl-steps {
+        position: relative;
+      }
+      .dl-step__n {
+        position: relative;
+        z-index: 3;
+      }
       .dl-steps::before {
-        display: block;
-        right: auto;
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: calc(var(--nz-space-6) + 1.125rem - 1px);
         left: calc(var(--nz-space-6) + 2.25rem + 0.5rem);
-        width: calc(200% / 3 + var(--nz-space-5) * 2 / 3);
+        /* From the first badge to the third: two columns and two gaps' share. */
+        width: calc(200% / 3 + var(--nz-space-5) * 2 / 3 - 2.25rem - 1rem);
         height: 2px;
-        z-index: 0;
+        z-index: 2;
         background: repeating-linear-gradient(
           90deg,
           var(--nz-accent) 0 8px,
@@ -885,6 +895,31 @@ const checkCommand = installer
       }
       .dl-steps::before {
         transition: transform 1500ms var(--nz-ease-in-out) 350ms;
+      }
+    }
+
+    /* Where scroll-driven animation exists the line is drawn by scrolling
+       instead: it reaches the third step as the row crosses the screen. */
+    @media (min-width: 62rem) {
+      @supports (animation-timeline: view()) {
+        .js .dl-steps-wrap:not([data-revealed]) .dl-steps::before,
+        .dl-steps::before {
+          transform: none;
+          transition: none;
+          animation-name: dl-line;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: view();
+          animation-range: entry 15% cover 55%;
+        }
+        @keyframes dl-line {
+          from {
+            transform: scaleX(0);
+          }
+          to {
+            transform: scaleX(1);
+          }
+        }
       }
     }
 

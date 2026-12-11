@@ -45,7 +45,7 @@ const headingId = id ? `${id}-title` : undefined;
     class:list={["nz-container", { "nz-container--wide": width === "wide" }]}
   >
     {(eyebrow || title || intro) && (
-      <header class="nz-section__head">
+      <header class="nz-section__head" data-scrub="head">
         {eyebrow && <p class="nz-eyebrow">{eyebrow}</p>}
         {title && (
           <Heading id={headingId} class="nz-section__title nz-dot">
