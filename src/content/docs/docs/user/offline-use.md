@@ -5,21 +5,17 @@ sidebar:
   order: 14
 ---
 
-## What works offline
+## Internet and ride access
 
-The desktop package ships its assets. It needs no network for simulation, local GPX rides, workouts, the globe, locally generated sound, recording or FIT export. Free riding needs no account service, map key or music service.
+The hosted beta needs internet to sign in and start a ride, even with the virtual trainer or a saved GPX. The app can cache menus, artwork and prepared scenery. The cache reduces downloads when you use a route again.
 
-What needs internet:
+An internet connection is also needed to:
 
-- Searching for **new Quick Ride routes** (public map services).
-- Downloading real terrain and scenery for a route the first time.
-- Uploads to Strava or Intervals.icu.
+- Find a new Quick Ride and fetch new terrain or mapped scenery.
+- Sync finished ride summaries to your account.
+- Upload activities to a connected service.
 
-Prepared scenery and terrain, and saved routes, work offline.
-
-## Web app
-
-Open the production app online once and wait for its offline shell to cache before disconnecting. **Settings, Advanced, Offline use** says "Ready to ride offline" when it is ready, shows progress on a first install and offers **Try again** for files that could not be saved. A route's artwork is saved the first time you see it, so offline a route you never opened shows a bundled scene instead. Pages that were never cached cannot load offline.
+You can export an existing local FIT file without contacting an activity provider if you already have the ride open. Keep a local backup of your full recordings.
 
 ## Offline maps (desktop app)
 
@@ -28,5 +24,3 @@ Open the production app online once and wait for its offline shell to cache befo
 Large regions are slow and big. Measured on one very large regional extract, indexing took minutes and the finished map took hundreds of megabytes. A whole-country download of the largest region was **never indexed end to end**, so its disk and time figures are estimates. Very dense areas can exceed query limits and report "too much detail" even offline.
 
 **Not yet verified:** offline maps and built-in route search in an installed copy, and offline use of the installed app (the project's known-issues list says so).
-
-_Last verified against version 0.1.0-beta.1._

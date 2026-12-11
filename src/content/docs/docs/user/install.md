@@ -5,14 +5,14 @@ sidebar:
   order: 2
 ---
 
-NARUZU comes in four forms. Pick the one that matches your computer.
+[Open the free browser beta](https://naruzu.pages.dev/) or [check the Windows download page](/naruzu-web/download/).
 
-| You have                        | Use                                    | Status                                                     |
-| ------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
-| Windows 10 or 11, 64-bit        | Desktop app: installer or portable ZIP | Checked                                                    |
-| Linux                           | AppImage, deb or tar.gz                | Packaged, **not yet verified** on a Linux desktop          |
-| Any desktop with Chrome or Edge | Web app in the browser                 | Checked in automated tests; no real trainer connection run |
-| iPhone                          | Not supported yet                      | **Not yet verified**; see below                            |
+| Platform                 | Availability                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Desktop Chrome or Edge   | Hosted browser beta                                                          |
+| Windows 10 or 11, 64-bit | Installer and portable ZIP shared with testers                               |
+| Linux                    | Packages have been built. A native desktop ride is unverified.               |
+| macOS, iOS and Android   | Native installers are currently unavailable. On macOS, try the browser beta. |
 
 ## Windows
 
@@ -75,14 +75,10 @@ Linux support is new. Packages are an AppImage, a deb and a tar.gz. The packagin
 
 ## Web app (browser)
 
-Open the app in a supported desktop Chrome or Edge. For Bluetooth the page must be served over HTTPS or localhost.
+[Open NARUZU](https://naruzu.pages.dev/) in desktop Chrome or Edge and [sign in](/naruzu-web/docs/user/first-run-and-account/). The hosted app uses HTTPS for Bluetooth. Choose the **Virtual trainer** in Setup if you want to test the app without pairing anything.
 
-To use it offline, open the app online once and wait: **Settings, Advanced, Offline use** says "Ready to ride offline" when the app is cached. A device that is short of free space keeps the app shell and says so. When a newer version is waiting, the app offers **Restart to update**; this stays disabled while a ride is live.
-
-Browser data and desktop data are separate. Use a full backup to move data between them.
+Sign in to the same account on browser and Windows to use your account in both places. Builds with progress sync upload finished ride summaries automatically. For full ride recordings and photos, export them from the device where they were saved.
 
 ## iPhone
 
 iPhone Safari cannot pair a trainer, because it does not support Web Bluetooth. A separate native iPhone app project exists, but **no iPhone install, native Bluetooth connection or ride has been run**, so this guide cannot tell you how well it works. Treat iPhone as unsupported for now.
-
-_Last verified against version 0.1.0-beta.1._

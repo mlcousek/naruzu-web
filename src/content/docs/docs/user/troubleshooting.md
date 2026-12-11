@@ -57,8 +57,12 @@ The file must be at most 10 MB and a valid GPX or FIT with one continuous sectio
 
 "Your ride could not be saved: export it now." Export the FIT or journal at once; the ride stays open and paused until saving works again. Free disk space in Settings, Data, Storage used.
 
+## Sign-in and sync
+
+- **Google sign-in says unavailable.** Open the beta in a desktop Chrome or Edge window and retry. Use **Create an account** if this is your first time with that Google account.
+- **The verification link fails to open.** Open the newest confirmation link in a private Chrome or Edge window. If that works, reload the regular profile or clear site data for `naruzu.pages.dev` after backing up any local recordings.
+- **A ride does not appear on another device.** Ride History lists the recordings saved on that device. Finished ride summaries sync to your account in builds that support it. Use a full backup to transfer complete recordings. If a summary is still waiting to upload, check **Settings → Data** on the original device.
+
 ## Windows blocks the installer
 
 That is the expected unsigned-build warning. See [Install](/naruzu-web/docs/user/install/).
-
-_Last verified against version 0.1.0-beta.1._

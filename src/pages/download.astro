@@ -19,6 +19,7 @@ import Section from "../components/Section.astro";
 import Button from "../components/Button.astro";
 import Reveal from "../components/Reveal.astro";
 import { url } from "../lib/url";
+import { BROWSER_BETA_URL } from "../config/site";
 import {
   RELEASE,
   assetUrl,
@@ -34,9 +35,9 @@ const published = RELEASE.published;
 
 const facts = [
   { icon: "free", text: "Free during the beta" },
-  { icon: "account", text: "No account needed" },
-  { icon: "offline", text: "Rides offline once installed" },
-  { icon: "local", text: "Your rides stay on your computer" },
+  { icon: "account", text: "Sign in with email or Google" },
+  { icon: "offline", text: "Internet required to start a ride" },
+  { icon: "local", text: "Ride summaries sync automatically" },
 ];
 
 const downloads: {
@@ -66,16 +67,16 @@ const downloads: {
 
 const steps = [
   {
-    title: "Run it, then allow it once",
-    text: "The beta is not code-signed, so Windows SmartScreen will probably say “Windows protected your PC”. This is expected for an unsigned build. Choose More info, then Run anyway.",
+    title: "Check the file",
+    text: "In PowerShell, run the command below and compare the result with the SHA-256 in SHA256SUMS.txt provided with your build.",
   },
   {
-    title: "Check the file",
-    text: "In PowerShell, run the command below and compare the result with the SHA-256 shown on this page or in SHA256SUMS.txt. If the values differ, do not run the file.",
+    title: "Run the installer or open the portable app",
+    text: "Once the checksum matches, open your copy. Windows SmartScreen may show a prompt because the Windows beta is unsigned.",
   },
   {
     title: "Ride",
-    text: "Press RIDE, set your weight and FTP, pick a road and pair a trainer or use the virtual one. Everything stays on your computer.",
+    text: "Sign in, set your weight and FTP, pick a road, and pair a trainer or use the virtual trainer.",
   },
 ];
 
@@ -85,38 +86,32 @@ const later = [
     text: "AppImage, deb and tar.gz packages are built, but the app has not been run on a real Linux desktop yet, so they are not offered here.",
   },
   {
-    title: "Browser version",
-    text: "The web app runs in desktop Chrome or Edge in development. There is no hosted copy yet.",
-  },
-  {
     title: "iPhone",
     text: "Not supported yet and not verified.",
   },
 ];
 
-const checkCommand = installer
-  ? `Get-FileHash .\\${installer.file} -Algorithm SHA256`
-  : "Get-FileHash .\\<downloaded file> -Algorithm SHA256";
+const checkCommand =
+  published && installer
+    ? `Get-FileHash .\\${installer.file} -Algorithm SHA256`
+    : "Get-FileHash .\\<downloaded file> -Algorithm SHA256";
 ---
 
 <Base
   title="Download the beta"
-  description={`Download the NARUZU ${RELEASE.version} beta for Windows: a free installer or portable ZIP for the indoor cycling app, with SHA-256 checksums.`}
+  description="Try NARUZU in your browser and check Windows beta download availability."
 >
   <Hero
-    eyebrow={`Download · Beta ${RELEASE.version}`}
+    eyebrow="Browser and Windows"
     title="Get the NARUZU beta"
-    lead="Free for Windows 10 and 11. Pair your smart trainer or use the virtual one, and ride real roads from home."
+    lead="Ride in desktop Chrome or Edge. Check below for Windows installer and portable ZIP availability."
     image="lake-road"
     size="compact"
   >
-    {
-      published ? (
-        <Button href="#files">Choose a download</Button>
-      ) : (
-        <Button href="/docs/user/install/">How installing works</Button>
-      )
-    }
+    <Button href={BROWSER_BETA_URL}>Open browser beta</Button>
+    <Button href="#files" variant="secondary">
+      Windows downloads
+    </Button>
     <Button href="/docs/user/changelog/" variant="secondary">
       What is new
     </Button>
@@ -124,186 +119,183 @@ const checkCommand = installer
 
   <div class="dl-facts nz-container nz-container--wide">
     <ul role="list">
-      {
-        facts.map((fact, i) => (
-          <Reveal as="li" delay={i * 80} effect="scale" class="dl-fact">
-            <span class="dl-fact__icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32">
-                {fact.icon === "free" && (
-                  <>
-                    <circle cx="16" cy="16" r="11" />
-                    <path d="M16 9 V23 M20 12.5 C 18.5 11 13 11 13 14.5 C 13 18 20 16 20 19.5 C 20 23 14 23 12 21" />
-                  </>
-                )}
-                {fact.icon === "account" && (
-                  <>
-                    <circle cx="16" cy="11" r="4.5" />
-                    <path d="M7 26 C 8 19 24 19 25 26" />
-                    <path d="M5 5 L27 27" />
-                  </>
-                )}
-                {fact.icon === "offline" && (
-                  <>
-                    <path d="M5 13 a16 16 0 0 1 22 0 M9 17 a10 10 0 0 1 14 0 M13 21 a4 4 0 0 1 6 0" />
-                    <path d="M4 4 L28 28" />
-                  </>
-                )}
-                {fact.icon === "local" && (
-                  <>
-                    <rect x="5" y="7" width="22" height="15" rx="2.5" />
-                    <path d="M12 27 H20 M16 22 V27" />
-                  </>
-                )}
-              </svg>
-            </span>
-            <span>{fact.text}</span>
-          </Reveal>
-        ))
-      }
+      {facts.map((fact, i) => (
+        <Reveal as="li" delay={i * 80} effect="scale" class="dl-fact">
+          <span class="dl-fact__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              {fact.icon === "free" && (
+                <>
+                  <circle cx="16" cy="16" r="11" />
+                  <path d="M16 9 V23 M20 12.5 C 18.5 11 13 11 13 14.5 C 13 18 20 16 20 19.5 C 20 23 14 23 12 21" />
+                </>
+              )}
+              {fact.icon === "account" && (
+                <>
+                  <circle cx="16" cy="11" r="4.5" />
+                  <path d="M7 26 C 8 19 24 19 25 26" />
+                  <path d="M5 5 L27 27" />
+                </>
+              )}
+              {fact.icon === "offline" && (
+                <>
+                  <path d="M5 13 a16 16 0 0 1 22 0 M9 17 a10 10 0 0 1 14 0 M13 21 a4 4 0 0 1 6 0" />
+                  <path d="M4 4 L28 28" />
+                </>
+              )}
+              {fact.icon === "local" && (
+                <>
+                  <rect x="5" y="7" width="22" height="15" rx="2.5" />
+                  <path d="M12 27 H20 M16 22 V27" />
+                </>
+              )}
+            </svg>
+          </span>
+          <span>{fact.text}</span>
+        </Reveal>
+      ))}
     </ul>
   </div>
 
   <Section
     id="files"
     eyebrow="Windows"
-    title="Pick how to install"
-    intro={`Version ${RELEASE.version}, built ${RELEASE.buildDate}. 64-bit Windows 10 or 11.`}
+    title="Windows beta"
+    intro={
+      published
+        ? `Version ${RELEASE.version}, built ${RELEASE.buildDate}. 64-bit Windows 10 or 11.`
+        : "64-bit Windows 10 or 11."
+    }
     width="wide"
   >
     <p class:list={["dl-status", { "dl-status--live": published }]}>
       <span class="dl-status__dot" aria-hidden="true"></span>
       {published ? "Available now" : "Not open yet"}
     </p>
-    {
-      !published && (
-        <p class="dl-notice" role="status">
-          <strong>The first public download is not open yet.</strong> This page
-          will show the files, sizes and checksums as soon as it is.
-        </p>
-      )
-    }
+    {!published && (
+      <p class="dl-notice" role="status">
+        <strong>Windows builds are shared with invited testers.</strong> You can
+        start today in the browser beta.
+      </p>
+    )}
     <ul class="dl-grid" role="list">
-      {
-        downloads.map(
-          (item, i) =>
-            item.file && (
-              <Reveal
-                as="li"
-                delay={i * 120}
-                class:list={["dl-card", { "dl-card--main": i === 0 }]}
-                data-spotlight
-              >
-                <div class="dl-card__head">
-                  <span class="dl-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32">
-                      {item.icon === "setup" ? (
-                        <>
-                          <path
-                            class="dl-icon__arrow"
-                            d="M16 4 V18 M10 13 L16 19 L22 13"
-                          />
-                          <path d="M6 22 V26 H26 V22" />
-                        </>
-                      ) : (
-                        <>
-                          <path d="M7 6 H25 V26 H7 Z" />
-                          <path
-                            class="dl-icon__arrow"
-                            d="M16 6 V9 M16 11 V14 M16 16 V19"
-                          />
-                          <rect x="13.5" y="19" width="5" height="5" rx="1" />
-                        </>
-                      )}
-                    </svg>
-                  </span>
-                  <h3>{item.title}</h3>
-                  {item.badge && <span class="dl-badge">{item.badge}</span>}
+      {downloads.map(
+        (item, i) =>
+          published &&
+          item.file && (
+            <Reveal
+              as="li"
+              delay={i * 120}
+              class:list={["dl-card", { "dl-card--main": i === 0 }]}
+              data-spotlight
+            >
+              <div class="dl-card__head">
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    {item.icon === "setup" ? (
+                      <>
+                        <path
+                          class="dl-icon__arrow"
+                          d="M16 4 V18 M10 13 L16 19 L22 13"
+                        />
+                        <path d="M6 22 V26 H26 V22" />
+                      </>
+                    ) : (
+                      <>
+                        <path d="M7 6 H25 V26 H7 Z" />
+                        <path
+                          class="dl-icon__arrow"
+                          d="M16 6 V9 M16 11 V14 M16 16 V19"
+                        />
+                        <rect x="13.5" y="19" width="5" height="5" rx="1" />
+                      </>
+                    )}
+                  </svg>
+                </span>
+                <h3>{item.title}</h3>
+                {item.badge && <span class="dl-badge">{item.badge}</span>}
+              </div>
+              <p>{item.text}</p>
+              <dl class="dl-meta">
+                <div>
+                  <dt>File</dt>
+                  <dd>
+                    <code>{item.file.file}</code>
+                  </dd>
                 </div>
-                <p>{item.text}</p>
-                <dl class="dl-meta">
-                  <div>
-                    <dt>File</dt>
-                    <dd>
-                      <code>{item.file.file}</code>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Size</dt>
-                    <dd>{formatSize(item.file.bytes)}</dd>
-                  </div>
-                  <div>
-                    <dt>SHA-256</dt>
-                    <dd class="dl-hashrow">
-                      <code class="dl-hash">{item.file.sha256}</code>
-                      <button
-                        type="button"
-                        class="dl-copy"
-                        data-copy={item.file.sha256}
-                        aria-label={`Copy the SHA-256 of ${item.file.file}`}
-                      >
-                        <svg viewBox="0 0 20 20" aria-hidden="true">
-                          <g class="dl-copy__copy">
-                            <rect x="7" y="7" width="9" height="9" rx="1.8" />
-                            <path d="M13 7 V5 a1.8 1.8 0 0 0 -1.8 -1.8 H5 a1.8 1.8 0 0 0 -1.8 1.8 v6.2 A1.8 1.8 0 0 0 5 13 H7" />
-                          </g>
-                          <path class="dl-copy__ok" d="M4.5 10.5 L8.5 14.5 L16 6" />
-                        </svg>
-                        <span class="dl-copy__label">Copy</span>
-                      </button>
-                    </dd>
-                  </div>
-                </dl>
-                {published && (
-                  <div class="dl-card__actions">
-                    <Button
-                      href={assetUrl(item.file.file)}
-                      variant={i === 0 ? "primary" : "secondary"}
-                      data-download
+                <div>
+                  <dt>Size</dt>
+                  <dd>{formatSize(item.file.bytes)}</dd>
+                </div>
+                <div>
+                  <dt>SHA-256</dt>
+                  <dd class="dl-hashrow">
+                    <code class="dl-hash">{item.file.sha256}</code>
+                    <button
+                      type="button"
+                      class="dl-copy"
+                      data-copy={item.file.sha256}
+                      aria-label={`Copy the SHA-256 of ${item.file.file}`}
                     >
-                      <span data-download-label>{item.cta}</span>
-                    </Button>
-                  </div>
-                )}
-              </Reveal>
-            ),
-        )
-      }
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <g class="dl-copy__copy">
+                          <rect x="7" y="7" width="9" height="9" rx="1.8" />
+                          <path d="M13 7 V5 a1.8 1.8 0 0 0 -1.8 -1.8 H5 a1.8 1.8 0 0 0 -1.8 1.8 v6.2 A1.8 1.8 0 0 0 5 13 H7" />
+                        </g>
+                        <path
+                          class="dl-copy__ok"
+                          d="M4.5 10.5 L8.5 14.5 L16 6"
+                        />
+                      </svg>
+                      <span class="dl-copy__label">Copy</span>
+                    </button>
+                  </dd>
+                </div>
+              </dl>
+              {published && (
+                <div class="dl-card__actions">
+                  <Button
+                    href={assetUrl(item.file.file)}
+                    variant={i === 0 ? "primary" : "secondary"}
+                    data-download
+                  >
+                    <span data-download-label>{item.cta}</span>
+                  </Button>
+                </div>
+              )}
+            </Reveal>
+          ),
+      )}
     </ul>
     <p class="nz-visually-hidden" role="status" data-copy-status></p>
-    {
-      published && (
-        <p class="dl-links">
-          <a href={sumsUrl}>SHA256SUMS.txt</a>
-          <span aria-hidden="true">·</span>
-          <a href={releaseUrl}>Release notes on GitHub</a>
-        </p>
-      )
-    }
+    {published && (
+      <p class="dl-links">
+        <a href={sumsUrl}>SHA256SUMS.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href={releaseUrl}>Release notes on GitHub</a>
+      </p>
+    )}
   </Section>
 
   <Section
     eyebrow="Before you run it"
     title="Three things to know"
-    intro="This is an early beta, shared openly. It is free, unsigned and still being checked on real hardware."
+    intro="If you received a Windows beta build, check the file before running the unsigned installer."
     width="wide"
     tone="raised"
   >
     <Reveal effect="fade" class="dl-steps-wrap">
       <ol class="dl-steps" role="list">
-        {
-          steps.map((step, i) => (
-            <Reveal as="li" delay={i * 140} class="dl-step" data-spotlight>
-              <span class="dl-step__n" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-              {i === 1 && (
-                <pre class="dl-code"><code class="dl-code__text" style={`--chars: ${checkCommand.length}`}>{checkCommand}</code></pre>
-              )}
-            </Reveal>
-          ))
-        }
+        {steps.map((step, i) => (
+          <Reveal as="li" delay={i * 140} class="dl-step" data-spotlight>
+            <span class="dl-step__n" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            {i ===
+              0 && <pre class="dl-code"><code class="dl-code__text" style={`--chars: ${checkCommand.length}`}>{checkCommand}</code></pre>}
+          </Reveal>
+        ))}
       </ol>
     </Reveal>
     <p class="dl-fine">
@@ -322,22 +314,20 @@ const checkCommand = installer
     width="wide"
   >
     <ul class="dl-later" role="list">
-      {
-        later.map((item, i) => (
-          <Reveal as="li" delay={i * 90} class="dl-later__item">
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </Reveal>
-        ))
-      }
+      {later.map((item, i) => (
+        <Reveal as="li" delay={i * 90} class="dl-later__item">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </Reveal>
+      ))}
     </ul>
     <p class="dl-fine">
-      Need help? Read{" "}
-      <a href={url("/docs/user/install/")}>Install</a>,{" "}
+      Need help? Read <a href={url("/docs/user/install/")}>Install</a>,{" "}
       <a href={url("/docs/user/troubleshooting/")}>Troubleshooting</a> and{" "}
       <a href={url("/docs/user/performance-and-known-issues/")}>
         Performance and known issues
-      </a>.
+      </a>
+      .
     </p>
   </Section>
 </Base>
@@ -365,37 +355,44 @@ const checkCommand = installer
     }
   }
 
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
-    const label = button.querySelector<HTMLElement>(".dl-copy__label");
-    let timer = 0;
-    button.addEventListener("click", async () => {
-      const ok = await copyText(button.dataset.copy ?? "");
-      button.dataset.state = ok ? "done" : "failed";
-      if (label) label.textContent = ok ? "Copied" : "Press Ctrl+C";
-      if (status) status.textContent = ok ? "SHA-256 copied to the clipboard." : "Copying failed. Select the sum and press Ctrl+C.";
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        delete button.dataset.state;
-        if (label) label.textContent = "Copy";
-      }, 2200);
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy]")
+    .forEach((button) => {
+      const label = button.querySelector<HTMLElement>(".dl-copy__label");
+      let timer = 0;
+      button.addEventListener("click", async () => {
+        const ok = await copyText(button.dataset.copy ?? "");
+        button.dataset.state = ok ? "done" : "failed";
+        if (label) label.textContent = ok ? "Copied" : "Press Ctrl+C";
+        if (status)
+          status.textContent = ok
+            ? "SHA-256 copied to the clipboard."
+            : "Copying failed. Select the sum and press Ctrl+C.";
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          delete button.dataset.state;
+          if (label) label.textContent = "Copy";
+        }, 2200);
+      });
     });
-  });
 
-  document.querySelectorAll<HTMLAnchorElement>("a[data-download]").forEach((link) => {
-    const label = link.querySelector<HTMLElement>("[data-download-label]");
-    const original = label?.textContent ?? "";
-    let timer = 0;
-    link.addEventListener("click", () => {
-      link.classList.add("is-starting");
-      if (label) label.textContent = "Starting download…";
-      if (status) status.textContent = "Your download is starting.";
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        link.classList.remove("is-starting");
-        if (label) label.textContent = original;
-      }, 3200);
+  document
+    .querySelectorAll<HTMLAnchorElement>("a[data-download]")
+    .forEach((link) => {
+      const label = link.querySelector<HTMLElement>("[data-download-label]");
+      const original = label?.textContent ?? "";
+      let timer = 0;
+      link.addEventListener("click", () => {
+        link.classList.add("is-starting");
+        if (label) label.textContent = "Starting download…";
+        if (status) status.textContent = "Your download is starting.";
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          link.classList.remove("is-starting");
+          if (label) label.textContent = original;
+        }, 3200);
+      });
     });
-  });
 </script>
 
 <style is:global>
@@ -749,8 +746,10 @@ const checkCommand = installer
     .js .dl-later__item[data-reveal],
     .js .dl-fact[data-reveal] {
       transition:
-        opacity var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
-        transform var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
+        opacity var(--nz-dur-slow) var(--nz-ease-out)
+          var(--nz-reveal-delay, 0ms),
+        transform var(--nz-dur-slow) var(--nz-ease-out)
+          var(--nz-reveal-delay, 0ms),
         filter var(--nz-dur-slow) var(--nz-ease-out) var(--nz-reveal-delay, 0ms),
         translate var(--nz-dur) var(--nz-ease-out),
         border-color var(--nz-dur) ease,

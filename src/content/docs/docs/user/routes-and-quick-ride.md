@@ -31,6 +31,12 @@ The **Demo loop** is a short, fictional, generated loop (0.45 km) that needs no 
 
 Scenic rides are curated roads with artwork. Their scenery is drawn around the road; it is not a copy of the real place. Wind and weather are for looks only and never change trainer resistance or your speed.
 
+## Tour de Štíty
+
+Find **Tour de Štíty** in the route library on builds that include it. Prepare real-world scenery in Setup to see the town, mapped roads and the surrounding Czech countryside.
+
+![Riding past buildings and trees in Štíty on the mapped route.](./img/stity-town.webp)
+
 ## Quick Ride
 
 **Quick Ride** (at the top of Routes) finds a random real-road loop for you. You set what you want, and NARUZU chooses a road.
@@ -42,7 +48,7 @@ Scenic rides are curated roads with artwork. Their scenery is drawn around the r
 
 Good to know:
 
-- New route searches **need the internet** and use public map services (Photon and BRouter). Saved, prepared routes work offline.
+- New route searches **need the internet** and use public map services (Photon and BRouter). Saved routes and prepared scenery reduce repeat downloads.
 - The map services can be busy; the app then says so and suggests trying again later or using the built-in router.
 - A "Fictional generated loop" option makes a made-up loop with an optional **seed**, so you can ride the same loop again.
 - Very long routes and dense cities can load slowly or have plain scenery. See [Performance and known issues](/naruzu-web/docs/user/performance-and-known-issues/).
@@ -62,6 +68,4 @@ If a file has no elevation data it is ridden as **flat terrain** (the "flat fall
 
 ## Offline
 
-Saved and prepared routes work without internet. See [Offline use](/naruzu-web/docs/user/offline-use/).
-
-_Last verified against version 0.1.0-beta.1._
+Signing in and starting a ride in the hosted beta still need internet. See [Offline use](/naruzu-web/docs/user/offline-use/).

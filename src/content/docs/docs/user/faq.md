@@ -13,9 +13,9 @@ sidebar:
 
 **Does it work on iPhone?** Not yet verified. Safari cannot pair trainers.
 
-**Where are my rides stored?** On your device. Desktop data is in `%APPDATA%\NARUZU` (Windows) or `~/.config/NARUZU` (Linux). Browser data is separate.
+**Where are my rides stored?** Full recordings and photos stay on the device that saved them. Finished ride day, distance and duration sync to your account in builds with progress sync enabled.
 
-**Can I move rides to another computer?** Use **Export full backup** and **Restore full backup** in Settings, Data. Credentials are not included.
+**Can I move rides to another computer?** Sign in to the same account for synced progress. To move complete ride recordings, use **Export full backup** and **Restore full backup** in **Settings → Data**.
 
 **Which units are used?** Metric (km, kg) by default; switch to imperial in Settings, Rider.
 
@@ -23,12 +23,10 @@ sidebar:
 
 **Does the app update itself?** No. Install a newer version over the old one; back up first.
 
-**Does it work offline?** Yes for simulation, local routes, workouts, recording and export once installed or cached. New Quick Ride searches need internet. See [Offline use](/naruzu-web/docs/user/offline-use/).
+**Does it work offline?** The hosted beta needs internet to sign in and start a ride. Cached routes and scenery reduce downloads. See [Offline use](/naruzu-web/docs/user/offline-use/).
 
 **Can I export to Strava or Garmin?** Export a FIT file and import it on the site. Direct upload is optional and live uploads are not verified.
 
 **Why does loading take so long?** The first load compiles graphics programs; see [launch time](/naruzu-web/docs/user/setup-and-launch/#how-long-does-loading-take-an-honest-answer).
 
-**Is my data shared?** Nothing is shared until you choose. See [Privacy and your data](/naruzu-web/docs/user/privacy-and-data/).
-
-_Last verified against version 0.1.0-beta.1._
+**Is my data shared?** NARUZU stores your account and synced ride summaries on its server. External activity uploads depend on your connected services and upload settings. See [Privacy and your data](/naruzu-web/docs/user/privacy-and-data/).

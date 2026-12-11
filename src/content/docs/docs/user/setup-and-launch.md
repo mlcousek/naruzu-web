@@ -22,7 +22,7 @@ If you never set your weight and FTP, a banner says "Using default weight 75 kg 
 
 The **Advanced** button opens groups of less common choices:
 
-- **Scenery and view.** Prepare real-world scenery and terrain for a route, and choose the **Ride view**: _Stylized world_ or _Geographic map_. Real elevation needs a one-time online download unless it is already saved; prepared scenery and terrain work offline.
+- **Scenery and view.** Prepare real-world scenery and terrain for a route, and choose the **Ride view**: _Stylized world_ or _Geographic map_. Real elevation needs a one-time online download unless it is already saved; prepared scenery and terrain can be reused. The hosted beta still needs internet to start a ride.
 - **Trainer and road.** Choices about how the trainer follows the road, including trainer difficulty for climbs, descent damping, riding a section as flat terrain, and **Virtual shifting (Experimental)**, which shifts gears on the trainer without changing your real gear (offered only when the trainer advertises simulation control).
 - **Companions and ghosts.** Not described in this guide for the public beta.
 

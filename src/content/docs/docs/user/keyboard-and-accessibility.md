@@ -24,6 +24,10 @@ Press **?** during a ride to see this list on screen. The list is a plain panel:
 
 Keys are ignored when you hold Ctrl, Alt or Meta, when a key repeats because you hold it down, when a dialog is open, and while you type in a text field. A focused button takes Space for itself.
 
+## Rider emotes
+
+In the current stylized ride view, hold **G** to open the emote wheel. Pick an emote with the arrow keys or mouse and release **G** to play it. Press **Esc** to close the wheel. On a standard controller, hold the east face button and select with the directional pad or left stick.
+
 ## Virtual shifting keys
 
 Only when the ride uses virtual shifting:

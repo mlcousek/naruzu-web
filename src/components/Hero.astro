@@ -10,12 +10,15 @@
  */
 import Scenery, { type SceneryName } from "./Scenery.astro";
 import ElevationLine from "./ElevationLine.astro";
+import Shot from "./Shot.astro";
+import type { ShotName } from "../lib/shots";
 
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
   image?: SceneryName;
+  screenshot?: ShotName;
   imagePosition?: string;
   /** full: home page; compact: inner pages. */
   size?: "full" | "compact";
@@ -30,6 +33,7 @@ const {
   title,
   lead,
   image = "lake-road",
+  screenshot,
   imagePosition = "center 60%",
   size = "full",
   profile = true,
@@ -39,7 +43,11 @@ const {
 
 <section class:list={["nz-hero", `nz-hero--${size}`]}>
   <div class="nz-hero__art">
-    <Scenery name={image} priority position={imagePosition} />
+    {screenshot ? (
+      <Shot name={screenshot} alt="" sizes="100vw" priority />
+    ) : (
+      <Scenery name={image} priority position={imagePosition} />
+    )}
   </div>
   <div class="nz-hero__inner nz-container nz-container--wide">
     <div class="nz-hero__copy">
@@ -61,6 +69,12 @@ const {
 </section>
 
 <style>
+  .nz-hero__art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .nz-hero {
     position: relative;
     isolation: isolate;
@@ -161,44 +175,6 @@ const {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* The artwork breathes (slow push-in) and drifts slower than the page
-       when you scroll, so the hero has depth. */
-    .nz-hero__art :global(img) {
-      transform-origin: 60% 55%;
-      animation: nz-hero-breathe 26s ease-in-out infinite alternate;
-    }
-    @supports (animation-timeline: scroll()) {
-      .nz-hero__art {
-        /* Taller than the hero so the lagging layer never shows an edge. */
-        inset: -16% 0 0 0;
-        height: 116%;
-        /* Longhands on purpose: a minifier would fold these into the
-           `animation` shorthand, which browsers reject with a timeline. */
-        animation-name: nz-hero-parallax;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 90svh;
-      }
-      .nz-hero__copy {
-        /* Longhands on purpose: a minifier would fold these into the
-           `animation` shorthand, which browsers reject with a timeline. */
-        animation-name: nz-hero-copy-out;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 70svh;
-      }
-      .nz-hero__profile {
-        /* Longhands on purpose: a minifier would fold these into the
-           `animation` shorthand, which browsers reject with a timeline. */
-        animation-name: nz-hero-profile;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 60svh;
-      }
-    }
     :global(.js) .nz-hero__copy > * {
       animation: nz-hero-in 900ms var(--nz-ease-out) both;
     }
@@ -210,31 +186,6 @@ const {
     }
     :global(.js) .nz-hero__copy > :nth-child(4) {
       animation-delay: 280ms;
-    }
-  }
-  @keyframes nz-hero-breathe {
-    from {
-      transform: scale(1.02);
-    }
-    to {
-      transform: scale(1.1) translate3d(-1.2%, -1%, 0);
-    }
-  }
-  @keyframes nz-hero-parallax {
-    to {
-      transform: translate3d(0, 13%, 0);
-    }
-  }
-  @keyframes nz-hero-copy-out {
-    to {
-      opacity: 0;
-      transform: translate3d(0, -34px, 0);
-    }
-  }
-  @keyframes nz-hero-profile {
-    to {
-      transform: translate3d(0, 18px, 0);
-      opacity: 0.2;
     }
   }
   @keyframes nz-hero-in {
